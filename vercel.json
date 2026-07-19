@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/analysis.html", "destination": "https://6a42b80ba9b1f29e322e17a3--goodluck-investnow.netlify.app/analysis.html" },
+    { "source": "/analysis", "destination": "https://6a42b80ba9b1f29e322e17a3--goodluck-investnow.netlify.app/analysis.html" },
+    { "source": "/btc-analysis.html", "destination": "https://6a42b80ba9b1f29e322e17a3--goodluck-investnow.netlify.app/btc-analysis.html" },
+    { "source": "/btc-analysis", "destination": "https://6a42b80ba9b1f29e322e17a3--goodluck-investnow.netlify.app/btc-analysis.html" },
+    { "source": "/ai-investor.html", "destination": "https://6a42b80ba9b1f29e322e17a3--goodluck-investnow.netlify.app/ai-investor.html" },
+    { "source": "/og-image.png", "destination": "https://6a42b80ba9b1f29e322e17a3--goodluck-investnow.netlify.app/og-image.png" },
+    { "source": "/favicon.png", "destination": "https://6a42b80ba9b1f29e322e17a3--goodluck-investnow.netlify.app/favicon.png" }
+  ]
+}

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมฤกษ์ (Luck) — GoodLuck InvestNow</title>
+<meta name="description" content="สมฤกษ์ (Luck) — นักลงทุนคริปโตตั้งแต่ปี 2016 นักเขียน และผู้ก่อตั้ง GoodLuck InvestNow สร้างนักลงทุนมาแล้วกว่า 18,000 คน">
+<meta property="og:title" content="สมฤกษ์ (Luck) — GoodLuck InvestNow">
+<meta property="og:description" content="นักลงทุนคริปโตตั้งแต่ปี 2016 นักเขียน และผู้ก่อตั้ง GoodLuck InvestNow — Invest with System · Win with AI">
+<meta property="og:image" content="https://investnow.co.th/assets/luck-portrait.jpg">
+<meta property="og:url" content="https://investnow.co.th/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#001F3D; --navy-2:#00294f; --navy-3:#0a3560;
+  --gold:#C9A961; --gold-soft:#e2cfa0; --cream:#F7F3EA;
+  --btc:#F7931A; --ink:#12233a; --line:rgba(201,169,97,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Thai',sans-serif;background:var(--navy);color:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+.display{font-family:'Playfair Display','Noto Sans Thai',serif}
+.label{font-family:'Antonio',sans-serif;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(0,31,61,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .clover{font-size:20px}
+.brand .name{font-family:'Antonio',sans-serif;letter-spacing:.18em;font-size:15px;color:var(--gold)}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:14.5px}
+.nav-links a{color:rgba(247,243,234,.85);transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:12px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:all .25s;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-soft);transform:translateY(-1px)}
+.btn-line{border:1.5px solid var(--gold);color:var(--gold)}
+.btn-line:hover{background:rgba(201,169,97,.12)}
+.btn-sm{padding:9px 20px;font-size:13.5px}
+.menu-toggle{display:none;background:none;border:none;color:var(--gold);font-size:24px;cursor:pointer}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:68px;background:radial-gradient(1200px 700px at 78% 20%, #0c3a68 0%, var(--navy) 55%);overflow:hidden}
+.hero::after{content:'₿';position:absolute;right:-60px;bottom:-90px;font-size:420px;color:rgba(201,169,97,.05);font-family:'Antonio',sans-serif;line-height:1}
+.hero .label{color:var(--gold);font-size:13px;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,6.4vw,78px);line-height:1.38;font-weight:700;letter-spacing:.01em}
+.hero h1 .g{color:var(--gold)}
+.hero p.sub{margin-top:26px;font-size:clamp(16px,1.6vw,19px);color:rgba(247,243,234,.82);max-width:640px;font-weight:300}
+.hero .cta{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap}
+.hero .scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--gold);opacity:.7;font-size:22px;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy-2)}
+.stats .container{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:42px 24px}
+.stat{text-align:center}
+.stat .n{font-family:'Antonio',sans-serif;font-size:40px;color:var(--gold);font-weight:700}
+.stat .d{font-size:13.5px;color:rgba(247,243,234,.7);margin-top:4px}
+section{padding:96px 0}
+.sec-label{color:var(--gold);font-size:13px;margin-bottom:14px}
+h2.sec-title{font-size:clamp(30px,4vw,46px);line-height:1.4;font-weight:700;margin-bottom:18px}
+.sec-intro{color:rgba(247,243,234,.8);max-width:680px;font-weight:300;font-size:17px}
+.believe{background:var(--navy)}
+.believe .wrap{max-width:820px;margin:0 auto;text-align:center}
+.believe p.big{font-size:clamp(20px,2.4vw,27px);line-height:1.75;font-weight:300;color:rgba(247,243,234,.92)}
+.believe p.big + p.big{margin-top:28px}
+.believe .em{color:var(--gold);font-weight:500}
+.believe .sig{margin-top:44px}
+.believe .sig .name{font-family:'Playfair Display',serif;font-style:italic;font-size:30px;color:var(--gold)}
+.believe .sig .role{font-size:13px;letter-spacing:.18em;color:rgba(247,243,234,.6);margin-top:8px;text-transform:uppercase}
+.projects{background:var(--cream);color:var(--ink)}
+.projects .sec-label{color:#a5842f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:44px}
+.card{background:#fff;border:1px solid #e8e0cd;border-radius:16px;padding:30px 26px;display:flex;flex-direction:column;transition:all .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,31,61,.12);border-color:var(--gold)}
+.card .ic{font-size:26px;margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:8px;color:var(--navy)}
+.card p{font-size:14.5px;color:#4d5a6b;flex:1}
+.card .go{margin-top:16px;color:#a5842f;font-weight:600;font-size:14px}
+.card:hover .go{color:var(--btc)}
+.quote-band{background:linear-gradient(135deg,var(--navy-2),var(--navy-3));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote-band .wrap{max-width:860px;margin:0 auto;text-align:center}
+.quote-band .q{font-family:'Playfair Display','Noto Sans Thai',serif;font-size:clamp(24px,3.2vw,36px);line-height:1.65;font-weight:500}
+.quote-band .q .g{color:var(--gold)}
+.quote-band .who{margin-top:22px;font-size:13px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.about{background:var(--navy)}
+.about .cols{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:center;margin-top:10px}
+.portrait{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--navy-3),var(--navy-2));border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.portrait .mono{font-family:'Playfair Display',serif;font-size:120px;color:var(--gold);opacity:.9}
+.portrait .tag{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.24em;color:rgba(247,243,234,.55);text-transform:uppercase}
+.about h2{margin-bottom:20px}
+.about p{color:rgba(247,243,234,.82);font-weight:300;margin-bottom:16px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;color:var(--gold-soft);background:rgba(201,169,97,.07)}
+.content-sec{background:var(--navy-2);border-top:1px solid var(--line)}
+.content-sec .card{background:var(--navy);border:1px solid var(--line);color:var(--cream)}
+.content-sec .card h3{color:var(--cream)}
+.content-sec .card p{color:rgba(247,243,234,.72)}
+.content-sec .card .go{color:var(--gold)}
+.content-sec .card:hover{box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.testi{background:var(--navy)}
+.testi .card{background:var(--navy-2);border:1px solid var(--line);color:var(--cream);text-align:center;align-items:center}
+.testi .avatar{width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:38px;color:var(--gold);background:rgba(201,169,97,.1)}
+.testi .card img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:16px}
+.testi .card h3{color:var(--gold);font-size:17px}
+.testi .card .role{font-size:12.5px;color:rgba(247,243,234,.55);margin-bottom:12px}
+.testi .card p{color:rgba(247,243,234,.8);font-size:14.5px;text-align:left}
+.testi .card p b{color:var(--gold-soft)}
+.cta-sec{background:radial-gradient(900px 500px at 50% 0%, #0c3a68 0%, var(--navy) 60%);text-align:center}
+.cta-sec h2{font-size:clamp(30px,4.4vw,50px)}
+.cta-sec p{color:rgba(247,243,234,.78);margin:18px 0 34px;font-weight:300}
+footer{background:#001528;border-top:1px solid var(--line);padding:56px 0 32px;font-size:14px}
+.f-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.f-cols h4{font-family:'Antonio',sans-serif;letter-spacing:.2em;font-size:13px;color:var(--gold);margin-bottom:16px;text-transform:uppercase}
+.f-cols a{display:block;color:rgba(247,243,234,.72);margin-bottom:10px;transition:color .2s}
+.f-cols a:hover{color:var(--gold)}
+.f-desc{color:rgba(247,243,234,.65);max-width:320px;margin-top:12px;font-weight:300}
+.f-bottom{margin-top:44px;padding-top:24px;border-top:1px solid rgba(201,169,97,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:rgba(247,243,234,.5);font-size:12.5px}
+
+
+/* BOOKS */
+.book>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.books{background:var(--cream);color:var(--ink);text-align:center;overflow:hidden}
+.books .sec-label{color:#a5842f}
+.books .sec-intro{margin:0 auto}
+.books-row{display:flex;justify-content:center;align-items:flex-end;perspective:1500px;margin:56px 0 48px;padding:0 20px}
+.book{width:200px;aspect-ratio:2/3;border-radius:4px 12px 12px 4px;position:relative;transform:rotateY(-24deg);margin-right:-38px;box-shadow:-22px 30px 50px rgba(0,31,61,.35);transition:transform .35s ease;flex:none;overflow:hidden;cursor:pointer}
+.book:nth-child(1){z-index:1}.book:nth-child(2){z-index:2}.book:nth-child(3){z-index:3}.book:nth-child(4){z-index:4}
+.book:hover{transform:rotateY(-4deg) translateY(-16px) scale(1.07);z-index:20}
+.book::before{content:'';position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(255,255,255,.12) 60%,rgba(0,0,0,.08));z-index:5}
+.bk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:20px 16px;text-align:center}
+.bk .ant{font-family:'Antonio',sans-serif;font-weight:700;line-height:1.05}
+/* GBS */
+.bk-gbs{background:#0d1f42}
+.bk-gbs .frame{position:absolute;inset:10px;border-left:2px solid #F7931A;border-right:2px solid #F7931A}
+.bk-gbs .q{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;color:#fff;font-size:9.5px;margin-top:14px;line-height:1.5}
+.bk-gbs .t1{color:#fff;font-size:27px;margin-top:18px;letter-spacing:.06em}
+.bk-gbs .t2{color:#F7931A;font-size:33px;letter-spacing:.02em}
+.bk-gbs .t3{color:#fff;font-size:19px;letter-spacing:.14em}
+.bk-gbs .coin{width:52px;height:52px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:26px;margin-top:auto;font-family:'Antonio',sans-serif}
+.bk-gbs .lg{color:var(--gold);font-family:'Antonio',sans-serif;font-size:11px;letter-spacing:.2em;margin:14px 0 8px}
+/* Wealth Magic */
+.bk-wm{background:radial-gradient(circle at 50% 46%,#c9a961 0%,#a5842f 26%,#123a3a 62%,#0b2a2a 100%)}
+.bk-wm .top{font-family:'Antonio',sans-serif;color:#f3e9d2;font-size:11px;letter-spacing:.34em;margin-top:4px}
+.bk-wm .t{font-family:'Playfair Display',serif;color:#f7e7b8;font-size:25px;font-weight:700;margin-top:10px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.bk-wm .orb{width:96px;height:96px;border-radius:50%;border:3px solid #e2cfa0;box-shadow:0 0 0 8px rgba(226,207,160,.25),0 0 0 16px rgba(226,207,160,.12);margin:auto;background:radial-gradient(circle,#1d5d5d 0%,#0b2a2a 70%);display:flex;align-items:center;justify-content:center;color:#e2cfa0;font-size:34px}
+.bk-wm .ft{color:#e2cfa0;font-size:8px;letter-spacing:.18em;margin-bottom:4px;font-family:'Antonio',sans-serif}
+/* Wealth Mastery */
+.bk-wms{background:linear-gradient(160deg,#0f3d33 0%,#1d6a52 45%,#2c8a68 100%)}
+.bk-wms .top{font-family:'Antonio',sans-serif;color:#eaf5ee;font-size:11px;letter-spacing:.34em;margin-top:4px}
+.bk-wms .t{font-family:'Playfair Display',serif;color:#f2dfa4;font-size:25px;font-weight:700;margin-top:12px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.bk-wms .dia{width:84px;height:84px;border:3px solid #f2dfa4;transform:rotate(45deg);margin:auto;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(242,223,164,.18)}
+.bk-wms .dia span{transform:rotate(-45deg);color:#f2dfa4;font-family:'Playfair Display',serif;font-size:30px}
+.bk-wms .ft{color:#eaf5ee;font-size:8px;letter-spacing:.18em;margin-bottom:4px;font-family:'Antonio',sans-serif}
+/* Bitcoin Secret */
+.bk-bs{background:#f4efe4}
+.bk-bs .tag{background:#0d1f42;color:#fff;font-size:8.5px;border-radius:999px;padding:4px 10px;margin-top:8px}
+.bk-bs .t1{color:#0d1f42;font-size:15px;font-weight:700;margin-top:10px;font-family:'Noto Sans Thai',sans-serif}
+.bk-bs .t2{color:#0d1f42;font-size:24px;font-weight:700;line-height:1.15;font-family:'Noto Sans Thai',sans-serif}
+.bk-bs .t3{background:#F7931A;color:#0d1f42;font-weight:700;font-size:11px;padding:4px 10px;margin-top:8px}
+.bk-bs .bottom{position:absolute;left:0;right:0;bottom:0;top:56%;background:#0d1f42;display:flex;align-items:center;justify-content:center}
+.bk-bs .coin{width:64px;height:64px;background:#F7931A;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-family:'Antonio',sans-serif;box-shadow:0 0 30px rgba(247,147,26,.55)}
+.books .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@media(max-width:820px){.books-row{flex-wrap:wrap;gap:24px}.book{transform:none;margin-right:0}.book:hover{transform:translateY(-8px)}}
+
+
+
+/* COURSE CAROUSEL */
+.car{position:relative;margin-top:24px}
+.car-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding:24px 6px 14px;scroll-behavior:smooth;cursor:grab}
+.car-track::-webkit-scrollbar{display:none}
+.car-track.drag{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+.car-track .card{flex:0 0 300px;scroll-snap-align:start}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #d8c89a;background:#fff;color:#a5842f;font-size:19px;cursor:pointer;z-index:5;box-shadow:0 8px 22px rgba(0,31,61,.16);transition:background .2s,color .2s,opacity .2s;display:flex;align-items:center;justify-content:center}
+.car-btn:hover{background:var(--gold);color:#fff}
+.car-btn.prev{left:-14px}.car-btn.next{right:-14px}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.car-dots span{width:8px;height:8px;border-radius:50%;background:#d8c89a;transition:all .25s;cursor:pointer}
+.car-dots span.on{background:#a5842f;width:22px;border-radius:999px}
+@media(max-width:820px){.car-btn.prev{left:2px}.car-btn.next{right:2px}.car-track .card{flex-basis:260px}}
+.testi .car-btn{background:var(--navy-2);color:var(--gold);border-color:var(--line)}
+.testi .car-btn:hover{background:var(--gold);color:var(--navy)}
+.testi .car-track .card{flex:0 0 320px}
+.testi .car-dots span{background:rgba(201,169,97,.3)}
+.testi .car-dots span.on{background:var(--gold)}
+/* DYNAMIC */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),#F7931A);z-index:200;width:0;box-shadow:0 0 12px rgba(201,169,97,.6)}
+nav{transition:box-shadow .3s,background .3s}
+nav.scrolled{background:rgba(0,21,40,.96);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero .label{animation:fadeUp .8s .1s both}
+.hero h1{animation:fadeUp .9s .25s both}
+.hero p.sub{animation:fadeUp .9s .45s both}
+.hero .cta{animation:fadeUp .9s .62s both}
+.hero-photo{animation:fadeUp 1s .5s both}
+@keyframes glowDrift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-60px,40px) scale(1.15)}66%{transform:translate(50px,-30px) scale(.95)}}
+.hero::before{content:'';position:absolute;width:560px;height:560px;border-radius:50%;right:14%;top:8%;background:radial-gradient(circle,rgba(201,169,97,.14) 0%,rgba(201,169,97,0) 70%);animation:glowDrift 14s ease-in-out infinite;pointer-events:none}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.35;pointer-events:none;animation:sparkFloat linear infinite}
+@keyframes sparkFloat{0%{transform:translateY(0);opacity:0}12%{opacity:.4}88%{opacity:.35}100%{transform:translateY(-80vh);opacity:0}}
+.rot-wrap{display:inline-block;position:relative;text-align:left;vertical-align:baseline;white-space:nowrap}
+.rot{display:inline-block;transition:opacity .4s,transform .4s}
+.rot.out{opacity:0;transform:translateY(-14px)}
+.rot.in0{opacity:0;transform:translateY(14px)}
+.hero-photo{transition:transform .5s ease}
+.hero-photo:hover{transform:scale(1.02) rotate(.4deg)}
+/* ticker */
+.ticker{background:#001528;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;position:relative}
+.ticker-track{display:inline-flex;gap:44px;padding:12px 0;animation:tick 42s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk{display:inline-flex;gap:9px;align-items:center;font-family:'Antonio',sans-serif;letter-spacing:.06em;font-size:14px}
+.tk .sym{color:var(--gold)}
+.tk .pr{color:var(--cream)}
+.tk .up{color:#4ade80}.tk .dn{color:#f87171}
+/* stats count glow */
+.stat .n{text-shadow:0 0 24px rgba(201,169,97,.35)}
+/* book shine + idle */
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.books-row .book{animation:bob 5s ease-in-out infinite}
+.books-row .book:nth-child(2){animation-delay:1.2s}.books-row .book:nth-child(3){animation-delay:2.4s}.books-row .book:nth-child(4){animation-delay:3.6s}
+.book::after{content:'';position:absolute;top:0;bottom:0;left:-80%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .6s ease;z-index:6}
+.book:hover::after{left:130%}
+/* HERO PHOTO */
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-photo{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45);aspect-ratio:4/4.4}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,31,61,0) 55%,rgba(0,31,61,.82) 100%),linear-gradient(90deg,rgba(0,31,61,.35),rgba(0,31,61,0) 40%)}
+.hero-photo .cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:2;font-family:'Antonio',sans-serif;letter-spacing:.24em;color:var(--gold);font-size:12px;text-transform:uppercase}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}.hero-photo{max-width:440px;margin:36px auto 0;aspect-ratio:4/4.2}}
+/* PREMIUM POLISH */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.sec-label{position:relative;display:inline-block;padding-bottom:10px}
+.sec-label::after{content:'';position:absolute;left:0;bottom:0;width:44px;height:1px;background:var(--gold)}
+.brand img{height:34px;width:auto;display:block}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:2}
+.portrait.nophoto img{display:none}
+/* CHANNELS */
+.channels{background:var(--navy);border-top:1px solid var(--line);text-align:center}
+.channels .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.channels .card{background:var(--navy-2);border:1px solid var(--line);color:var(--cream);align-items:center;text-align:center;position:relative}
+.channels .card .ic{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(201,169,97,.1);border:1px solid var(--line);margin:0 auto 16px}
+.channels .card h3{color:var(--cream)}
+.channels .card .handle{font-family:'Antonio',sans-serif;letter-spacing:.08em;color:var(--gold);font-size:13.5px;margin-bottom:8px}
+.channels .card p{color:rgba(247,243,234,.65);font-size:13.5px}
+.channels .card .ext{position:absolute;top:16px;right:18px;color:rgba(201,169,97,.6);font-size:14px}
+/* NEWSLETTER */
+.newsletter{background:var(--navy-2);border-top:1px solid var(--line)}
+.nl-box{max-width:820px;margin:0 auto;background:linear-gradient(160deg,var(--navy-3),var(--navy-2));border:1px solid var(--line);border-radius:24px;padding:64px 48px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.nl-box .mail-ic{width:58px;height:58px;border-radius:16px;background:rgba(201,169,97,.12);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 20px}
+.nl-box h2{font-size:clamp(26px,3.4vw,40px);line-height:1.45}
+.nl-box h2 .g{color:var(--gold)}
+.nl-box p.d{color:rgba(247,243,234,.75);margin:16px 0 30px;font-weight:300}
+.nl-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.nl-form input{background:rgba(0,21,40,.7);border:1px solid var(--line);border-radius:999px;padding:13px 22px;color:var(--cream);font-family:'Noto Sans Thai',sans-serif;font-size:14.5px;min-width:220px;outline:none}
+.nl-form input:focus{border-color:var(--gold)}
+.nl-form button{border:none}
+.nl-note{margin-top:18px;font-size:12px;color:rgba(247,243,234,.45)}
+@media(max-width:820px){.nl-box{padding:44px 24px}}
+@media(max-width:820px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--navy-2);padding:24px;border-bottom:1px solid var(--line)}
+  .menu-toggle{display:block}
+  .stats .container{grid-template-columns:repeat(2,1fr)}
+  .about .cols{grid-template-columns:1fr}
+  .portrait{max-width:340px;margin:0 auto}
+  .f-cols{grid-template-columns:1fr}
+  section{padding:72px 0}
+}
+
+/* PREMIUM TEXTURES */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.045;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+.hero{background:radial-gradient(1200px 700px at 78% 20%, #0c3a68 0%, var(--navy) 55%)}
+.hero .container{position:relative;z-index:2}
+.believe{background-image:radial-gradient(rgba(201,169,97,.055) 1px,transparent 1px);background-size:26px 26px}
+.stats{background-image:repeating-linear-gradient(135deg,rgba(201,169,97,.05) 0 1px,transparent 1px 16px)}
+.about{background-image:radial-gradient(rgba(201,169,97,.05) 1px,transparent 1px);background-size:30px 30px}
+.channels{background-image:linear-gradient(rgba(201,169,97,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,97,.045) 1px,transparent 1px);background-size:64px 64px}
+.content-sec{background-image:linear-gradient(rgba(201,169,97,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,97,.04) 1px,transparent 1px);background-size:64px 64px}
+.testi{background-image:radial-gradient(rgba(201,169,97,.05) 1px,transparent 1px);background-size:28px 28px}
+.projects{background-image:repeating-linear-gradient(115deg,rgba(0,31,61,.028) 0 1px,transparent 1px 18px),radial-gradient(900px 500px at 12% 0%,rgba(201,169,97,.14) 0%,transparent 60%)}
+.books{background-image:repeating-linear-gradient(115deg,rgba(0,31,61,.028) 0 1px,transparent 1px 18px),radial-gradient(900px 520px at 88% 100%,rgba(201,169,97,.16) 0%,transparent 60%)}
+.quote-band{position:relative;overflow:hidden}
+.quote-band::before{content:'\201C';position:absolute;left:4%;top:-70px;font-family:'Playfair Display',serif;font-size:340px;color:rgba(201,169,97,.09);line-height:1;pointer-events:none}
+.quote-band::after{content:'₿';position:absolute;right:-40px;bottom:-70px;font-family:'Antonio',sans-serif;font-size:300px;color:rgba(201,169,97,.05);line-height:1;pointer-events:none}
+.quote-band .wrap{position:relative;z-index:2}
+.cta-sec{background-image:radial-gradient(rgba(201,169,97,.06) 1px,transparent 1px);background-size:26px 26px;position:relative;overflow:hidden}
+.cta-sec::before{content:'🍀';position:absolute;left:-30px;bottom:-40px;font-size:220px;opacity:.05;pointer-events:none;filter:grayscale(1) sepia(1) hue-rotate(10deg)}
+.newsletter{background-image:linear-gradient(rgba(201,169,97,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,97,.04) 1px,transparent 1px);background-size:64px 64px}
+.nl-box{position:relative}
+.nl-box::before{content:'';position:absolute;inset:10px;border:1px solid rgba(201,169,97,.18);border-radius:16px;pointer-events:none}
+.portrait::before{content:'';position:absolute;inset:-14px;border:1px solid rgba(201,169,97,.3);border-radius:24px;z-index:0;pointer-events:none}
+.hero-photo{outline:1px solid rgba(201,169,97,.25);outline-offset:10px}
+footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px);background-size:30px 30px}
+
+/* IMPACT */
+.impact{background:var(--navy);border-top:1px solid var(--line);text-align:center;background-image:repeating-linear-gradient(135deg,rgba(201,169,97,.04) 0 1px,transparent 1px 18px)}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:54px 30px;margin-top:56px}
+.imp .n{font-family:'Antonio',sans-serif;font-size:clamp(46px,6vw,84px);font-weight:700;color:var(--gold);line-height:1;text-shadow:0 0 34px rgba(201,169,97,.3)}
+.imp .d{margin-top:12px;color:rgba(247,243,234,.75);font-size:15px}
+@media(max-width:820px){.impact-grid{grid-template-columns:repeat(2,1fr);gap:38px 18px}}
+/* CLOSING QUOTE */
+.closing{min-height:72vh;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(1000px 600px at 50% 50%, #0c3a68 0%, var(--navy) 70%);position:relative;overflow:hidden}
+.closing::before{content:'🍀';position:absolute;font-size:400px;opacity:.04;pointer-events:none}
+.closing .q{font-family:'Playfair Display','Noto Sans Thai',serif;font-size:clamp(30px,5vw,58px);line-height:1.6;font-weight:700;max-width:900px;padding:0 24px}
+.closing .q .g{color:var(--gold)}
+.closing .who{margin-top:28px;font-family:'Antonio',sans-serif;letter-spacing:.26em;color:var(--gold);font-size:13px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="/">
+      <img src="logo.png" alt="GoodLuck InvestNow">
+      <span class="name">GOODLUCK&nbsp;INVESTNOW</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">รู้จัก Luck</a>
+      <a href="#projects">คอร์ส</a>
+      <a href="#books">หนังสือ</a>
+      <a href="#content">บทความ &amp; วิเคราะห์</a>
+      <a href="#contact">ติดต่อ</a>
+      <a class="btn btn-gold btn-sm" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">คุยกับ Luck</a>
+    </div>
+    <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="label">INVEST WITH SYSTEM · WIN WITH AI</div>
+      <h1 class="display">การลงทุน<br><span class="g">คือการซื้อ<span class="rot-wrap"><span class="rot" id="rot">อิสรภาพ</span></span></span></h1>
+      <p class="sub">ให้เงินทำงานแทนคุณ แล้วเอาเวลาไปใช้ชีวิตกับคนที่คุณรัก — ผม <strong>สมฤกษ์ (Luck)</strong> นักลงทุนคริปโตตั้งแต่ปี 2016 นักเขียน และผู้ก่อตั้ง GoodLuck InvestNow สร้างระบบ Investor DNA และ AI ที่ปรึกษาส่วนตัว สร้างนักลงทุนมาแล้วกว่า 18,000 คน</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#about">รู้จัก Luck →</a>
+        <a class="btn btn-line" href="#projects">ดูคอร์สทั้งหมด</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/luck-stage.jpg" alt="สมฤกษ์ (Luck) บนเวที">
+      <div class="cap">Somlerk "Luck" · Founder, GoodLuck InvestNow</div>
+    </div>
+  </div>
+  <span class="spark" style="left:8%;bottom:6%;animation-duration:11s;animation-delay:0s"></span>
+  <span class="spark" style="left:22%;bottom:2%;animation-duration:14s;animation-delay:2s"></span>
+  <span class="spark" style="left:47%;bottom:4%;animation-duration:12s;animation-delay:5s"></span>
+  <span class="spark" style="left:64%;bottom:1%;animation-duration:16s;animation-delay:1s"></span>
+  <span class="spark" style="left:83%;bottom:5%;animation-duration:13s;animation-delay:7s"></span>
+  <span class="spark" style="left:93%;bottom:3%;animation-duration:15s;animation-delay:4s"></span>
+  <a class="scroll" href="#stats">↓</a>
+</header>
+
+<div class="stats" id="stats">
+  <div class="container">
+    <div class="stat"><div class="n" data-count="18000" data-suffix="+">0</div><div class="d">นักลงทุนที่ Luck สร้างมาแล้ว</div></div>
+    <div class="stat"><div class="n">2016</div><div class="d">ลงทุนคริปโตมาตั้งแต่ · 10 ปี+ ในวงการลงทุน</div></div>
+    <div class="stat"><div class="n">3</div><div class="d">Certified NLP Trainer ครบ 3 ระดับ</div></div>
+    <div class="stat"><div class="n">∞</div><div class="d">ให้ระบบนำทุกการตัดสินใจ</div></div>
+  </div>
+</div>
+
+<div class="ticker" id="ticker" style="display:none"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<section class="believe reveal">
+  <div class="container wrap">
+    <div class="sec-label label">WHAT I BELIEVE</div>
+    <h2 class="sec-title display">สิ่งที่ผมเชื่อ</h2>
+    <p class="big">ผมเชื่อว่าการลงทุนที่ยั่งยืน <span class="em">เริ่มจากการรู้จักตัวเอง</span> — เมื่อคุณเจอเกมที่เป็นของคุณจริง ๆ ทุกการตัดสินใจจะง่ายขึ้นทันที</p>
+    <p class="big"><span class="em">ทุกคนสมควรมีที่ปรึกษาการลงทุนส่วนตัว</span> — วันนี้ AI ทำให้มันเกิดขึ้นจริงได้ สำหรับทุกคน</p>
+    <div class="sig">
+      <div class="name">Somlerk "Luck"</div>
+      <div class="role">ผู้ก่อตั้ง GoodLuck InvestNow</div>
+    </div>
+  </div>
+</section>
+
+<section class="projects reveal" id="projects">
+  <div class="container">
+    <div class="sec-label label">COURSES</div>
+    <h2 class="sec-title display">คอร์สการเรียนรู้</h2>
+    <p class="sec-intro">ความรู้จากสนามจริงทุก bull/bear cycle กลั่นเป็นคอร์สที่พาคุณไปทีละขั้น ตั้งแต่เริ่มต้นจนมีระบบของตัวเอง</p>
+    <div class="car">
+      <button class="car-btn prev" id="carPrev" aria-label="ก่อนหน้า">←</button>
+      <div class="car-track" id="carTrack">
+      <a class="card" href="https://investnow.teachable.com/p/beginner-trading-course" target="_blank" rel="noopener">
+        <div class="ic">🌱</div>
+        <h3>Beginner Trading Course</h3>
+        <p>ปูพื้นฐานการเทรดตั้งแต่ศูนย์ — เข้าใจตลาด เครื่องมือ และวินัยที่นักเทรดมือใหม่ต้องมีก่อนใช้เงินจริง</p>
+        <div class="go">ดูคอร์ส →</div>
+      </a>
+      <a class="card" href="https://investnow.teachable.com/p/crypto-bullhunt" target="_blank" rel="noopener">
+        <div class="ic">🎯</div>
+        <h3>Crypto BullHunt</h3>
+        <p>ล่าโอกาสในตลาดกระทิง — วิธีสแกนหาเหรียญที่มีศักยภาพ จับจังหวะเข้าออก และล็อกกำไรอย่างเป็นระบบ</p>
+        <div class="go">ดูคอร์ส →</div>
+      </a>
+      <a class="card" href="https://investnow.teachable.com/p/elliot-wave-master" target="_blank" rel="noopener">
+        <div class="ic">🌊</div>
+        <h3>Elliott Wave Master</h3>
+        <p>อ่านโครงสร้างราคาด้วยทฤษฎี Elliott Wave — มองเห็นภาพใหญ่ของตลาด และรู้ว่าตัวเองยืนอยู่ตรงไหนของคลื่น</p>
+        <div class="go">ดูคอร์ส →</div>
+      </a>
+      <a class="card" href="https://investnow.teachable.com/p/crypto-profit-bot" target="_blank" rel="noopener">
+        <div class="ic">⟳</div>
+        <h3>Crypto Profit Bot</h3>
+        <p>ให้บอทเทรดทำงานแทนคุณ 24 ชั่วโมง — เรียนรู้การตั้งค่า ควบคุมความเสี่ยง และปล่อยให้ระบบทำงาน</p>
+        <div class="go">ดูคอร์ส →</div>
+      </a>
+      <a class="card" href="https://investnow.teachable.com/l/pdp/golden-bitcoin-strategy" target="_blank" rel="noopener">
+        <div class="ic">₿</div>
+        <h3>Golden Bitcoin Strategy</h3>
+        <p>กลยุทธ์ลงทุน Bitcoin ระยะยาวอย่างมีหลักการ — อ่าน cycle เข้าใจจังหวะ ตัดสินใจอย่างมีหลักการ</p>
+        <div class="go">ดูคอร์ส →</div>
+      </a>
+    </div>
+      <button class="car-btn next" id="carNext" aria-label="ถัดไป">→</button>
+    </div>
+    <div class="car-dots" id="carDots"></div>
+  </div>
+</section>
+
+<section class="testi reveal" id="testimonial">
+  <div class="container">
+    <div class="sec-label label">ALUMNI SUCCESS STORIES</div>
+    <h2 class="sec-title display">ผลลัพธ์จากศิษย์เก่า<br>ของ InvestNow</h2>
+    <p class="sec-intro">เรื่องราวการพัฒนาของผู้เข้าอบรมที่นำกรอบความคิด จากหลักสูตรของเราไปประยุกต์ใช้กับการลงทุนจริง</p>
+    <div class="car" data-auto="3500">
+      <button class="car-btn prev" aria-label="ก่อนหน้า">←</button>
+      <div class="car-track">
+      <div class="card">
+        <img src="https://uploads.teachablecdn.com/attachments/P1h3caSWWmqxTSHXc5BQ_127285179_2101023393368158_812741976622689951_n.jpg.png" alt="Ch. Sukphanpim" loading="lazy">
+        <h3>Ch. Sukphanpim</h3>
+        <div class="role">พยาบาล · พนักงานประจำ</div>
+        <p>นุชเป็นคนที่เป็น<b>พนักงานประจำ ใช้เวลาและแรงแลกเงิน</b> รู้ตัวอีกทีหลักสี่เข้าไปแล้ว ยังทำงานไม่มีเวลาให้ลูกและครอบครัวเลย จนได้มาเรียนกับโค้ชลัค ที่สอนจากพื้นฐานคนไม่เคยรู้เรื่องมาก่อน ให้<b>เข้าใจได้ง่าย</b> โค้ชค่อย ๆ สอนจากเริ่มต้นจริง ๆ ทำให้สามารถเข้าใจ และเห็นภาพ ทำให้เห็น<b>ช่องทางการหารายได้ และวางแผนเกษียณ</b>ได้ดีขึ้นมากเลยค่ะ <b>ขอบคุณ ขอบคุณ จริง ๆ ค่ะ</b></p>
+      </div>
+      <div class="card">
+        <img src="https://uploads.teachablecdn.com/attachments/CCqoXC2Sp2cwALo1Ayb1_120714117_3484899321553194_1924673466040685526_n.jpg.png" alt="Th. Hansarikit" loading="lazy">
+        <h3>Th. Hansarikit</h3>
+        <div class="role">ลูกศิษย์ InvestNow</div>
+        <p>สิ่งที่ได้ส่วนแรก คือ <b>Mindset นักลงทุน</b> หรือนักเทรด มีวิธีการคิดอย่างไร บริหารสภาพจิตใจ หรือควบคุมอารมณ์อย่างไร ซึ่งสำคัญมากครับ</p>
+        <p style="margin-top:10px">ส่วนที่สอง คือ <b>Skill set เกี่ยวกับวิธีการใช้เครื่องมือสร้างความมั่งคั่ง</b>ให้เรา เพราะทุกสิ่งทุกอย่างเราสามารถเรียนรู้ได้ตลอดเวลา และ skill นั้นทำให้เราไปถึงเป้าหมายในชีวิตได้เร็วขึ้น</p>
+      </div>
+      <div class="card">
+        <img src="https://uploads.teachablecdn.com/attachments/q1F4PC0VRligX9p8MHni_444484779_7902539639776532_4055898619712877944_n.jpg.png" alt="A. Nitivanit" loading="lazy">
+        <h3>A. Nitivanit</h3>
+        <div class="role">อดีตผู้จัดการฝ่าย สระบุรี</div>
+        <p>ได้เข้าใจเครื่องมือที่นำมาใช้ในการ<b>ลงทุนใช้งานได้จริง</b> การบริหารพอร์ตการลงทุน การปรับตัวด้วย <b>Mindset ที่ดีสำหรับการลงทุน</b> ครับ ❤️❤️❤️</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-w.jpg" alt="Metta Sribang" loading="lazy">
+        <h3>Metta Sribang</h3>
+        <div class="role">ศิษย์เก่า Wealth Magic</div>
+        <p><b>คุ้มเกินคุ้มมาก ๆ มีครบทุกอย่าง</b> ถ้าวันนี้เราไม่รู้ว่าเราไม่รู้อะไรเกี่ยวกับตัวเอง สิ่งที่จะทำ การเงิน การลงทุน <b>ครบเครื่องมาก</b></p>
+        <p style="margin-top:10px">ประทับใจกับตัวอย่างของคนสำเร็จที่มีธาตุเดียวกับตัวเรา ที่เราสามารถศึกษาความสำเร็จและต่อยอดของเราได้ ขอบคุณสำหรับความรู้เรื่อง <b>การ Allocate การลงทุน ให้ดอกเบี้ยทบต้นทำงานเต็มประสิทธิภาพ</b> ขอบคุณโค้ชลัคมากมากค่ะ</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-2.jpg" alt="Puii NP" loading="lazy">
+        <h3>Puii NP</h3>
+        <div class="role">ศิษย์เก่า Wealth Magic</div>
+        <p>ได้เติมเต็มสมองและ<b>การรู้จักตัวเองเพื่อดึงศักยภาพออกมา</b> เติมเต็มส่วนที่ขาดโดยเฉพาะเรื่องการเงิน การลงทุน อยากให้ทุกคนมาเรียนรู้ไปด้วยกัน <b>หาเป้าหมายจริง ๆ ของตัวเอง เพื่อไปสู่ความมั่งคั่งดั่งใจนึก</b>กันนะคะ</p>
+      </div>
+    
+      <div class="card">
+        <img src="assets/alumni-jirateep.jpg" alt="Jirateep Dejpaiboonyos" loading="lazy">
+        <h3>Jirateep Dejpaiboonyos</h3>
+        <div class="role">ศิษย์เก่า Wealth Magic</div>
+        <p><b>เป้าหมายการเกษียณ และความมั่งคั่ง เป็นจริงได้</b>ก็คอร์สนี้แหละครับ</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-surasak.jpg" alt="Surasak Jiamyoo" loading="lazy">
+        <h3>Surasak Jiamyoo</h3>
+        <div class="role">ศิษย์เก่า Wealth Magic</div>
+        <p>มันเป็นคลาสที่<b>ชี้แนวทาง บอกให้รู้ว่าทางของคุณควรเป็นอย่างไร</b> แล้วลงมือทำ ขอบคุณครับโค้ช</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-kornhathai.jpg" alt="Kornhathai Zideck" loading="lazy">
+        <h3>Kornhathai Zideck</h3>
+        <div class="role">ศิษย์เก่า Wealth Magic</div>
+        <p>ความรู้และเครื่องมือที่โค้ชให้ <b>ใหม่และทันสมัย</b> ช่วยเสริมสร้างความมั่นคงทางการเงิน เปลี่ยนวิธีคิดและมุมมองต่อความสำเร็จในชีวิต และ<b>ปลุกพลังภายใน</b>ที่จะทำตามความฝันและตั้งเป้าหมายใหม่</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-jp.jpg" alt="Jp Everystep" loading="lazy">
+        <h3>Jp Everystep</h3>
+        <div class="role">ศิษย์เก่า Wealth Magic</div>
+        <p>ขอบคุณทุกเนื้อหา ทุกความตั้งใจที่โค้ชลัคได้แบ่งปัน ทำให้รู้เลยว่า<b>โค้ชและทีมงานตั้งใจดันกันเต็มที่จริง ๆ</b> ขอบคุณเพื่อนในคลาสที่คอยซัพพอร์ตกัน แชร์ข้อมูลกัน</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-khom.jpg" alt="Khom Dapa" loading="lazy">
+        <h3>Khom Dapa</h3>
+        <div class="role">ศิษย์เก่า Wealth Magic</div>
+        <p>Wealth Magic เยี่ยมมากเลยครับ ในที่สุดก็<b>เห็นเป้าหมายที่แท้จริงของตัวเอง</b> และวิธีการที่จะพาตัวเองไปถึงเป้าหมายนั้น โดยไม่ต้องหลงทางอีกต่อไป สุดมากครับ ขอบคุณโค้ชลัคครับ</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-suthon.jpg" alt="Suthon Chaiyathep" loading="lazy">
+        <h3>Suthon Chaiyathep</h3>
+        <div class="role">ศิษย์เก่า Wealth Magic</div>
+        <p>เป็นคอร์สที่<b>มีคุณค่ามาก</b> แนะนำว่าควรเรียนเป็นอย่างยิ่งครับ</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-peeravit.jpg" alt="Peeravit Siri-udomrat" loading="lazy">
+        <h3>Peeravit Siri-udomrat</h3>
+        <div class="role">ศิษย์เก่า Wealth Magic</div>
+        <p>มาเรียนรอบ 2 <b>ได้เห็นสิ่งที่มองข้ามไป</b>และได้อะไรเพิ่มเติมเยอะมาก ๆ ทำให้เห็นเป้าหมายตัวเองชัดเจนขึ้น ขอบคุณโค้ชมาก ๆ ครับ สำเร็จแน่นอนครับ</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-chanin.jpg" alt="Chanin Pitiwong" loading="lazy">
+        <h3>Chanin Pitiwong</h3>
+        <div class="role">ศิษย์เก่า Elliott Wave Master</div>
+        <p>ขอบคุณโค้ชมากครับ คอร์ส EWT นี้ทำให้ผมได้เห็น<b>มุมมองวิธีคิดที่ละเอียดในการทำกำไรจากเทรด</b>ที่ต่างออกไปจากเดิม และมีท่าสำหรับเทรดที่<b>นำไปปรับใช้ปรับปรุงเทรดของตัวเองให้ดีขึ้น</b>ได้ ขอบคุณมาก ๆ ครับ ^^</p>
+      </div>
+      <div class="card">
+        <div class="avatar">N</div>
+        <h3>Nutto S. Rashada</h3>
+        <div class="role">ศิษย์เก่า InvestNow</div>
+        <p>คลาสนี้ทำให้<b>พัฒนาการเทรดของตัวเองดีขึ้นอย่างเห็นได้ชัด</b>เลยค่ะ ถึงแม้ตอนเรียนจะงง ๆ ก่งก๊ง แต่มีโค้ชคอยประคับประคองกันตลอด ผ่านมา 2 เดือน <b>ได้เห็นความเปลี่ยนแปลงของตัวเองเยอะมาก</b> โค้ชคอยสนับสนุนให้เราหาท่าที่ถนัดเจอ เป็น<b>คลาสสำหรับคนเริ่มต้นได้ดีมาก ๆ</b> ค่ะ แถมมีกำลังใจ+พลังบวกให้ตลอดเวลา ขอขอบคุณโค้ชลัค โค้ชแอร์ และเพื่อน ๆ ในคลาสทุกคนนะคะ</p>
+      </div>
+      <div class="card">
+        <img src="assets/alumni-kanoknut.jpg" alt="Kanoknut Gappy Keawjun" loading="lazy">
+        <h3>Kanoknut Gappy Keawjun</h3>
+        <div class="role">ศิษย์เก่า InvestNow</div>
+        <p><b>กำไร อิ่ม ๆ ทุกไม้</b></p>
+      </div>
+      <div class="card">
+        <div class="avatar">จ</div>
+        <h3>จี๊ดจ๊าด เฮงเฮง</h3>
+        <div class="role">ศิษย์เก่า Crypto Profit Bot</div>
+        <p>ได้แนวคิดที่เห็นภาพความเป็นจริง <b>ได้คำตอบที่ชัดเจนตรงประเด็นมาก ๆ</b> ครับ ผมคิดทุกบาทที่ใช้จ่าย และครั้งนี้<b>ไม่เสียดายเลยจริง ๆ</b> ครับ (การได้เรียนกับโค้ชลัคคือความฝันของผมเลย) ติดตามมาเป็นปีแล้ว ขอบคุณมาก ๆ ครับ</p>
+      </div>
+      <div class="card">
+        <div class="avatar">A</div>
+        <h3>Aon Pramuan</h3>
+        <div class="role">ศิษย์เก่า Crypto Profit Bot</div>
+        <p>ได้ความรู้และแนวคิด<b>ดีมากครับ</b> ถาม-ตอบกับโค้ชสนุกมากครับ <b>คุ้มค่าครับ</b></p>
+      </div>
+      <div class="card">
+        <div class="avatar">K</div>
+        <h3>Khwanta Sabsinburana</h3>
+        <div class="role">ศิษย์เก่า Crypto Profit Bot</div>
+        <p>เรียนแค่ 2 วันแรกก็<b>รู้สึกคุ้มค่าแล้วค่ะ</b> ได้ทั้ง mindset ระดับของนักลงทุน ฤดูกาลของการลงทุน Cash Flow / Capital Gain แนวคิดเวลา+ระบบ การเทรดบอทระบบแรกอธิบายละเอียดมาก ๆ <b>เปิดแอปสอนกดให้ดูสด ๆ</b> กันไปเลยค่ะ</p>
+      </div>
+      <div class="card">
+        <div class="avatar">ป</div>
+        <h3>อ.พี่ปอ</h3>
+        <div class="role">ศิษย์เก่า Crypto Profit Bot</div>
+        <p>ได้เรียนรู้แนวคิดและระบบ การเปิดร้านขายทอง การเลือกทำเลที่ดี <b>ไม่ว่าตลาดจะขึ้นหรือลง เราก็ทำเงินและเติบโตได้ในระยะยาว</b> นอกจากนี้ยังได้ความรู้ดี ๆ อีกมากมายค่ะ</p>
+      </div>
+      <div class="card">
+        <div class="avatar">S</div>
+        <h3>Somnuk Puttiwat</h3>
+        <div class="role">ศิษย์เก่า Crypto Profit Bot</div>
+        <p>โค้ชลองมาให้แล้ว และสรุปสอนพร้อมเทคนิคการใช้ ตรงตามที่โค้ชบอก: <b>เครื่องมือจะดี เราต้องรู้จักใช้</b> ตัดสินใจถูกที่ลงเรียนครับ ดีมาก ๆ ใครกำลังศึกษาเรื่องบอทแบบถ่องแท้ อยากให้เข้ามาเลยครับ <b>คุ้มค่ามาก</b></p>
+      </div></div>
+      <button class="car-btn next" aria-label="ถัดไป">→</button>
+    </div>
+    <div class="car-dots"></div>
+  </div>
+</section>
+
+<div class="quote-band" style="padding:76px 0">
+  <div class="container wrap">
+    <div class="q">"นักลงทุนทุกคนสมควรมีคนช่วยคิด —<br><span class="g">และผมสร้างระบบนั้นให้คุณ"</span></div>
+    <div class="who">สมฤกษ์ (Luck) · ผู้ก่อตั้ง GoodLuck InvestNow</div>
+  </div>
+</div>
+
+<section class="about reveal" id="about">
+  <div class="container">
+    <div class="sec-label label">THE FOUNDER</div>
+    <div class="cols">
+      <div class="portrait">
+        <img src="assets/luck-portrait.jpg" alt="Somlerk Luck">
+        <div class="mono">L</div>
+        <div class="tag">Somlerk · "Luck"</div>
+      </div>
+      <div>
+        <h2 class="sec-title display">10 ปีในสนามจริง<br><span style="color:var(--gold)">สร้างนักลงทุนมาแล้ว 18,000 คน</span></h2>
+        <p>สมฤกษ์ (Luck) — ผู้เชี่ยวชาญที่สร้างผลสำเร็จจากการลงทุน ด้วยประสบการณ์ในตลาดคริปโตเคอร์เรนซีตั้งแต่ปี 2016 และกว่า 10 ปีในวงการลงทุน ผมพัฒนาวิธีการสอนที่เป็นระบบและเข้าใจง่าย เพื่อให้นักลงทุนทุกระดับเข้าถึงความรู้ ผ่านการถ่ายทอดประสบการณ์จริงและเทคนิคการวิเคราะห์ที่แม่นยำ</p>
+        <p>ลูกศิษย์ของผมหลายคนพิสูจน์แล้วว่าสามารถพลิกจากการขาดทุนมาเป็นกำไร และได้เรียนรู้การลงทุนอย่างมั่นใจ — จนถึงวันนี้ ผมสร้างนักลงทุนมาแล้วกว่า 18,000 คน</p>
+        <p>ผมพัฒนาคอร์สที่ครอบคลุมตั้งแต่พื้นฐานจนถึงการประยุกต์ใช้ขั้นสูง เพื่อให้ผู้เรียนวิเคราะห์และคาดการณ์ตลาดได้อย่างแม่นยำ พร้อมพัฒนากลยุทธ์การลงทุนที่เหมาะสมกับตนเอง หากคุณกำลังมองหาโอกาสยกระดับความสามารถด้านการลงทุน ผมพร้อมช่วยเปลี่ยนความซับซ้อนของกราฟ ให้กลายเป็นเครื่องมือสร้างความมั่นใจในการลงทุนของคุณ</p>
+        <div class="badges">
+          <span class="badge">🏆 Certified NLP Trainer</span>
+          <span class="badge">🌊 Flow Consultant</span>
+          <span class="badge">💰 Wealth Mastery</span>
+          <span class="badge">📈 Elliott Wave Master</span>
+          <span class="badge">⏳ Master Practitioner of Time Line Therapy</span>
+          <span class="badge">🎓 Investment Mastery</span>
+        </div>
+        <a class="btn btn-gold" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">คุยกับ Luck ทาง LINE →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="books reveal" id="books">
+  <div class="container">
+    <div class="sec-label label">LUCK'S BOOKS &amp; E-BOOKS</div>
+    <h2 class="sec-title display">หนังสือจาก Luck</h2>
+    <p class="sec-intro">ประสบการณ์ลงทุนกว่า 10 ปี กลั่นเป็นหนังสือและอีบุ๊ก ที่ชวนคุณมองความเป็นไปได้ใหม่ของเงินยุคดิจิทัล และวางระบบสร้างความมั่งคั่งของตัวเอง</p>
+    <div class="books-row">
+      <div class="book" onclick="window.open('https://lin.ee/1QIppLv','_blank')"><img src="assets/cover-magic.jpg" alt="Wealth Magic"></div>
+      <div class="book" onclick="window.open('https://lin.ee/1QIppLv','_blank')"><img src="assets/cover-mastery.jpg" alt="Wealth Mastery"></div>
+      <div class="book" onclick="window.open('https://lin.ee/1QIppLv','_blank')"><img src="assets/cover-secret.jpg" alt="ความลับบิทคอยน์ สร้างชีวิตใน 8 ปี"></div>
+      <div class="book" onclick="window.open('https://investnow.teachable.com/l/pdp/golden-bitcoin-strategy','_blank')"><img src="assets/cover-gbs.jpg" alt="Golden Bitcoin Strategy"></div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="https://investnow.teachable.com/l/pdp/golden-bitcoin-strategy" target="_blank" rel="noopener">อ่าน Golden Bitcoin Strategy →</a>
+      <a class="btn btn-line" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener" style="border-color:#a5842f;color:#a5842f">สอบถามเล่มอื่นทาง LINE</a>
+    </div>
+  </div>
+</section>
+
+<section class="content-sec reveal" id="content">
+  <div class="container">
+    <div class="sec-label label">ARTICLES &amp; ANALYSIS</div>
+    <h2 class="sec-title display">บทความ &amp; วิเคราะห์ตลาด</h2>
+    <p class="sec-intro">ข้อมูลและมุมมองที่ผมใช้จริง อัปเดตต่อเนื่อง</p>
+    <div class="grid">
+      <a class="card" href="/analysis.html">
+        <div class="ic">📈</div>
+        <h3>วิเคราะห์ตลาดวันนี้</h3>
+        <p>ภาพรวมตลาดคริปโตสด: ราคา, Fear &amp; Greed, Top 10 — อัปเดตเรียลไทม์ทุก 60 วินาที</p>
+        <div class="go">อ่านต่อ →</div>
+      </a>
+      <a class="card" href="/btc-analysis.html">
+        <div class="ic">₿</div>
+        <h3>BTC Analysis</h3>
+        <p>เจาะลึก Bitcoin — โครงสร้างราคา จังหวะ cycle และสัญญาณสำคัญที่นักลงทุนระยะยาวต้องรู้</p>
+        <div class="go">อ่านต่อ →</div>
+      </a>
+      <a class="card" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">
+        <div class="ic">✉️</div>
+        <h3>รับมุมมองจาก Luck</h3>
+        <p>อยากได้มุมมองตลาดและเรื่องการลงทุนยุค AI ส่งตรงถึงคุณ — ทักมาคุยกันได้ทาง LINE Official</p>
+        <div class="go">ติดตาม →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="impact reveal" id="impact">
+  <div class="container">
+    <div class="sec-label label">IMPACT</div>
+    <h2 class="sec-title display">ตัวเลขที่พูดแทนทุกอย่าง</h2>
+    <div class="impact-grid">
+      <div class="imp"><div class="n" data-count="18000" data-suffix="+">0</div><div class="d">นักลงทุนที่ผ่านการเรียนรู้กับ Luck</div></div>
+      <div class="imp"><div class="n" data-count="10" data-suffix="+">0</div><div class="d">ปีในวงการลงทุน · คริปโตตั้งแต่ 2016</div></div>
+      <div class="imp"><div class="n" data-count="5">0</div><div class="d">คอร์สตั้งแต่พื้นฐานถึงขั้นสูง</div></div>
+      <div class="imp"><div class="n" data-count="4">0</div><div class="d">หนังสือ &amp; อีบุ๊กที่เขียนเอง</div></div>
+      <div class="imp"><div class="n" data-count="6">0</div><div class="d">Certification ระดับสากล</div></div>
+      <div class="imp"><div class="n" data-count="24" data-suffix="/7">0</div><div class="d">ระบบและบอทที่ทำงานแทนคุณ</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="channels reveal" id="follow">
+  <div class="container">
+    <div class="sec-label label">MEDIA &amp; CHANNELS</div>
+    <h2 class="sec-title display">ติดตาม<span style="color:var(--gold)">ข้อมูลและบทวิเคราะห์</span></h2>
+    <p class="sec-intro" style="margin:0 auto">เผยแพร่บทวิเคราะห์ตลาดและองค์ความรู้ด้านการลงทุนผ่านช่องทางต่าง ๆ พร้อมทีมงานที่ดูแลผู้สนใจอย่างใกล้ชิด</p>
+    <div class="grid">
+      <a class="card" href="https://www.youtube.com/@goodluckinvestnow" target="_blank" rel="noopener">
+        <span class="ext">↗</span>
+        <div class="ic">▶️</div>
+        <h3>YouTube Channel</h3>
+        <div class="handle">@goodluckinvestnow</div>
+        <p>บทวิเคราะห์ตลาดและบทเรียนเชิงลึก</p>
+      </a>
+      <a class="card" href="https://www.facebook.com/goodluckinvestnow" target="_blank" rel="noopener">
+        <span class="ext">↗</span>
+        <div class="ic">📘</div>
+        <h3>Facebook Page</h3>
+        <div class="handle">GoodLuck InvestNow</div>
+        <p>ข้อมูลและบทความรายสัปดาห์</p>
+      </a>
+      <a class="card" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">
+        <span class="ext">↗</span>
+        <div class="ic">👥</div>
+        <h3>Private Community</h3>
+        <div class="handle">Passive Crypto Bot</div>
+        <p>กลุ่มเฉพาะสำหรับการแลกเปลี่ยน</p>
+      </a>
+      <a class="card" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">
+        <span class="ext">↗</span>
+        <div class="ic">💬</div>
+        <h3>LINE Official</h3>
+        <div class="handle">@goodluckinvestnow</div>
+        <p>ติดต่อทีมงานและรับข่าวสาร</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter reveal" id="newsletter">
+  <div class="container">
+    <div class="nl-box">
+      <div class="mail-ic">✉️</div>
+      <div class="sec-label label" style="display:block;margin:0 auto 14px;padding-bottom:0">WEEKLY INVESTMENT BRIEF</div>
+      <h2 class="display">บทวิเคราะห์รายสัปดาห์<br>ส่งตรงถึง<span class="g">อีเมลของท่าน</span></h2>
+      <p class="d">สรุปประเด็นการลงทุน บทวิเคราะห์ตลาด และมุมมองจากทีม InvestNow เผยแพร่ทุกสัปดาห์ โดยไม่มีค่าใช้จ่าย</p>
+      <form class="nl-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="newsletter">
+        <p style="display:none"><input name="bot-field"></p>
+        <input type="text" name="name" placeholder="ชื่อ-นามสกุล" required>
+        <input type="email" name="email" placeholder="อีเมลของท่าน" required>
+        <button class="btn btn-gold" type="submit">ลงทะเบียน</button>
+      </form>
+      <div class="nl-note">ข้อมูลของท่านจะถูกเก็บเป็นความลับตามนโยบาย PDPA · ยกเลิกการรับได้ตลอดเวลา</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec reveal" id="contact">
+  <div class="container">
+    <div class="sec-label label">GET IN TOUCH</div>
+    <h2 class="display">พร้อมเป็นนักลงทุนยุค AI<br>แล้วหรือยัง?</h2>
+    <p>คุยกับผมโดยตรง — เรื่องการลงทุน ระบบคิด หรือความร่วมมือ</p>
+    <a class="btn btn-gold" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">ทัก LINE Official →</a>
+  </div>
+</section>
+
+<section class="closing reveal">
+  <div>
+    <div class="q">"โชคที่ดีที่สุด<br><span class="g">คือระบบที่คุณสร้างเอง"</span></div>
+    <div class="who">Somlerk "Luck" · GoodLuck InvestNow</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="f-cols">
+      <div>
+        <a class="brand" href="/"><span class="clover">🍀</span> <span class="name">GOODLUCK INVESTNOW</span></a>
+        <p class="f-desc">เปลี่ยนคุณจาก "คนที่อยากลงทุน" เป็น "นักลงทุนที่มีระบบ" — ด้วย Investor DNA และ AI ที่ปรึกษาส่วนตัว</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#about">รู้จัก Luck</a>
+        <a href="#projects">คอร์ส</a>
+        <a href="/analysis.html">วิเคราะห์ตลาด</a>
+        <a href="/btc-analysis.html">BTC Analysis</a>
+      </div>
+      <div>
+        <h4>ติดต่อ &amp; ติดตาม</h4>
+        <a href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">LINE Official</a>
+        <a href="https://www.youtube.com/@goodluckinvestnow" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/goodluckinvestnow" target="_blank" rel="noopener">Facebook</a>
+        <a href="#contact">ร่วมงานกับ Luck</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 GoodLuck InvestNow · สร้างโดยสมฤกษ์ (Luck)</span>
+      <span>การลงทุนมีความเสี่ยง ผู้ลงทุนควรศึกษาข้อมูลก่อนตัดสินใจลงทุน</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// reveal + stagger
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.grid, .car-track').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.add('reveal');c.style.transitionDelay=(i*90)+'ms'}));
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// scroll progress + nav
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  document.querySelector('nav').classList.toggle('scrolled',h.scrollTop>40);
+},{passive:true});
+// rotating word
+const words=['อิสรภาพ','เวลา','ทางเลือก','อนาคต'];let wi=0;
+const rot=document.getElementById('rot');
+const lockRotWidth=()=>{
+  const wrap=rot.parentElement,m=rot.cloneNode();m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';
+  wrap.appendChild(m);let mx=0;words.forEach(w=>{m.textContent=w;mx=Math.max(mx,m.offsetWidth)});m.remove();
+  wrap.style.minWidth=(mx+2)+'px';wrap.style.display='inline-block';
+};
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(lockRotWidth)}else{setTimeout(lockRotWidth,600)}
+addEventListener('resize',lockRotWidth);
+setInterval(()=>{rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out');rot.classList.add('in0');requestAnimationFrame(()=>requestAnimationFrame(()=>rot.classList.remove('in0')))},420)},3000);
+// stats count-up
+const fmt=n=>n.toLocaleString('en-US');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,target=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now(),dur=1800;
+  const step=t=>{const p=Math.min((t-t0)/dur,1),v=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=fmt(v)+suf;if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+// live crypto ticker (CoinGecko)
+fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,binancecoin,ripple,cardano&price_change_percentage=24h')
+ .then(r=>r.json()).then(d=>{
+   if(!Array.isArray(d)||!d.length)return;
+   const items=d.map(c=>{
+     const ch=c.price_change_percentage_24h||0,cls=ch>=0?'up':'dn',ar=ch>=0?'▲':'▼';
+     return `<span class="tk"><span class="sym">${c.symbol.toUpperCase()}</span><span class="pr">$${c.current_price.toLocaleString()}</span><span class="${cls}">${ar} ${Math.abs(ch).toFixed(2)}%</span></span>`;
+   }).join('');
+   const tr=document.getElementById('tickerTrack');
+   tr.innerHTML=items+items;
+   document.getElementById('ticker').style.display='block';
+ }).catch(()=>{});
+
+// carousels
+document.querySelectorAll('.car').forEach(car=>{
+  const trk=car.querySelector('.car-track');if(!trk)return;
+  const step=()=>{const c=trk.querySelector('.card');return c?c.offsetWidth+22:320};
+  car.querySelector('.prev').onclick=()=>trk.scrollBy({left:-step()*2});
+  car.querySelector('.next').onclick=()=>trk.scrollBy({left:step()*2});
+  const dots=car.nextElementSibling&&car.nextElementSibling.classList.contains('car-dots')?car.nextElementSibling:null;
+  const cards=[...trk.querySelectorAll('.card')];
+  if(dots){cards.forEach((c,i)=>{const d=document.createElement('span');d.onclick=()=>trk.scrollTo({left:i*step()});dots.appendChild(d)});
+    const upd=()=>{const i=Math.round(trk.scrollLeft/step());[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===Math.min(i,cards.length-1)))};
+    trk.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();}
+  let down=false,sx=0,sl=0;
+  trk.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=trk.scrollLeft;trk.classList.add('drag');trk.setPointerCapture(e.pointerId)});
+  trk.addEventListener('pointermove',e=>{if(down)trk.scrollLeft=sl-(e.clientX-sx)});
+  ['pointerup','pointercancel'].forEach(ev=>trk.addEventListener(ev,()=>{down=false;trk.classList.remove('drag')}));
+  // autoplay
+  const auto=+car.dataset.auto||0;
+  if(auto){
+    let paused=false,timer=setInterval(tickAuto,auto);
+    function tickAuto(){
+      if(paused||document.hidden)return;
+      const max=trk.scrollWidth-trk.clientWidth-4;
+      if(trk.scrollLeft>=max){trk.scrollTo({left:0})}else{trk.scrollBy({left:step()})}
+    }
+    ['pointerenter','pointerdown','touchstart'].forEach(ev=>car.addEventListener(ev,()=>paused=true,{passive:true}));
+    car.addEventListener('pointerleave',()=>paused=false);
+  }
+});
+</script>
+</body>
+</html>
