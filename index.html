@@ -705,13 +705,12 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
       <div class="sec-label label" style="display:block;margin:0 auto 14px;padding-bottom:0">WEEKLY INVESTMENT BRIEF</div>
       <h2 class="display">บทวิเคราะห์รายสัปดาห์<br>ส่งตรงถึง<span class="g">อีเมลของท่าน</span></h2>
       <p class="d">สรุปประเด็นการลงทุน บทวิเคราะห์ตลาด และมุมมองจากทีม InvestNow เผยแพร่ทุกสัปดาห์ โดยไม่มีค่าใช้จ่าย</p>
-      <form class="nl-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="newsletter">
-        <p style="display:none"><input name="bot-field"></p>
-        <input type="text" name="name" placeholder="ชื่อ-นามสกุล" required>
-        <input type="email" name="email" placeholder="อีเมลของท่าน" required>
-        <button class="btn btn-gold" type="submit">ลงทะเบียน</button>
+      <form class="nl-form" id="nlForm" method="POST" action="https://df6c89c8.sibforms.com/serve/MUIFAM9_armzXJh9zTzqvQIR8ha24nIcFLZYCQVoMQ7ZbYtyjavdDOHzlGk813ncQbDdpeuWvJ6uy9fahGOZwEe9Ia9UDTJcuAOiu_AZ7TYBniQiUTgZ89HfULOwv_HkdkQ-ao5rppX5HITkBtU3LNTlYhZy3qVIGJavduh9RB7MIOKwEdQVwtmwJowSrhr1fxvrSRQXuPghX3y_SA==">
+        <input type="text" name="FIRSTNAME" placeholder="ชื่อของคุณ">
+        <input type="email" name="EMAIL" placeholder="อีเมลของท่าน" required>
+        <button class="btn btn-gold" type="submit" id="nlBtn">ลงทะเบียน</button>
       </form>
+      <div id="nlOk" style="display:none;margin-top:16px;color:#4ade80;font-weight:600">🍀 ลงทะเบียนสำเร็จ! พบกันใน Weekly Brief ฉบับหน้า</div>
       <div class="nl-note">ข้อมูลของท่านจะถูกเก็บเป็นความลับตามนโยบาย PDPA · ยกเลิกการรับได้ตลอดเวลา</div>
     </div>
   </div>
@@ -835,6 +834,17 @@ document.querySelectorAll('.car').forEach(car=>{
     car.addEventListener('pointerleave',()=>paused=false);
   }
 });
+
+// newsletter -> Brevo
+const nlF=document.getElementById('nlForm');
+if(nlF){nlF.addEventListener('submit',async e=>{
+  e.preventDefault();const b=document.getElementById('nlBtn');b.disabled=true;b.textContent='กำลังส่ง...';
+  try{const r=await fetch(nlF.action+'?isAjax=1',{method:'POST',body:new FormData(nlF)});
+    if(r.ok){nlF.style.display='none';document.getElementById('nlOk').style.display='block';}
+    else{nlF.removeEventListener&&nlF.submit();}
+  }catch(_){nlF.submit();}
+  b.disabled=false;b.textContent='ลงทะเบียน';
+});}
 </script>
 </body>
 </html>
