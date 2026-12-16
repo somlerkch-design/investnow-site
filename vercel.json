@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/pre-order.html", "destination": "/book-order.html", "permanent": true },
+    { "source": "/pre-order", "destination": "/book-order.html", "permanent": true },
+    { "source": "/book-order", "destination": "/book-order.html", "permanent": false }
+  ]
+}
