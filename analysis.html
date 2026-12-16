@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>วิเคราะห์ตลาด — GoodLuck InvestNow</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://investnow.co.th/analysis.html">
+<meta property="og:title" content="วิเคราะห์ตลาด — GoodLuck InvestNow">
+<meta property="og:description" content="ภาพรวมตลาดคริปโตสด: ราคา, Fear & Greed, Top 10 — อัปเดตเรียลไทม์">
+<meta property="og:image" content="https://investnow.co.th/og-image.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Noto+Sans+Thai:wght@300;400;600;700&family=Lora:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1F3D;--deep:#061528;--card:#0E2547;--gold:#C9A961;--goldm:#8A7446;--cream:#F5F1E8;--dim:rgba(245,241,232,.62);--line:rgba(201,169,97,.22);--up:#4ADE80;--down:#F87171}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans Thai',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;line-height:1.6}
+.bar{position:sticky;top:0;z-index:50;height:58px;background:rgba(6,21,40,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream)}
+.brand img{height:34px}
+.brand b{font-family:'Lora',serif;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}
+.brand span{color:var(--gold);font-size:.82rem;border-left:1px solid var(--line);padding-left:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;font-weight:600;font-size:.8rem;text-decoration:none;border:1px solid var(--goldm);color:var(--gold);cursor:pointer;background:none;font-family:inherit}
+.btn:hover{background:rgba(201,169,97,.12)}
+.btn.gold{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.btn.gold:hover{background:#E3C77F}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+.pro-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#13315F, var(--card));border:1px solid var(--line);border-radius:16px;padding:20px 26px;margin-bottom:26px}
+.pro-banner h2{font-family:'Noto Serif Thai',serif;font-size:1.15rem}
+.pro-banner h2 em{font-style:normal;color:var(--gold)}
+.pro-banner p{font-size:.85rem;color:var(--dim)}
+.heads{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.heads h1{font-family:'Noto Serif Thai',serif;font-size:1.45rem}
+.heads h1 em{font-style:normal;color:var(--gold)}
+.tools{display:flex;gap:8px;align-items:center}
+.tog{display:flex;border:1px solid var(--goldm);border-radius:999px;overflow:hidden}
+.tog button{background:none;border:none;color:var(--dim);padding:7px 16px;font-size:.8rem;cursor:pointer;font-family:inherit;font-weight:600}
+.tog button.on{background:var(--gold);color:var(--deep)}
+.upd{font-size:.74rem;color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.stat .lb{font-size:.76rem;color:var(--dim);letter-spacing:.04em}
+.stat .vl{font-family:'Noto Serif Thai',serif;font-size:1.45rem;font-weight:700;color:var(--cream);margin:2px 0}
+.stat .ch{font-size:.8rem;font-weight:600}
+.up{color:var(--up)}.down{color:var(--down)}
+.gauge-card{display:flex;align-items:center;gap:14px}
+.gauge-card svg{flex:none}
+.gauge-card .vl{font-size:1.3rem}
+.tablecard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tablecard h3{font-size:.92rem;padding:16px 22px;border-bottom:1px solid var(--line);color:var(--gold);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{font-size:.72rem;color:var(--dim);text-align:right;padding:10px 14px;font-weight:600;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+th:nth-child(1),th:nth-child(2){text-align:left}
+td{padding:12px 14px;text-align:right;border-bottom:1px solid rgba(201,169,97,.08)}
+td:nth-child(1),td:nth-child(2){text-align:left}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(201,169,97,.04)}
+.coin{display:flex;align-items:center;gap:10px;font-weight:600}
+.coin img{width:22px;height:22px;border-radius:50%}
+.coin small{color:var(--dim);font-weight:400;text-transform:uppercase}
+.spark{width:110px;height:30px}
+.loading,.errbox{text-align:center;padding:60px 20px;color:var(--dim)}
+.spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.disc{margin-top:22px;font-size:.74rem;color:var(--dim);text-align:center}
+@media(max-width:700px){.spark-col{display:none}.brand b{display:none}td,th{padding:9px 8px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class='brand' href='/'>
+    <img src="favicon.png" alt="GoodLuck">
+    <b>GoodLuck InvestNow</b>
+    <span>วิเคราะห์ตลาด</span>
+  </a>
+  <div style="display:flex;gap:8px">
+    <a class='btn' href='/'>← หน้าหลัก</a>
+    <a class='btn' href='/btc-analysis'>BTC Analysis</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="heads">
+    <h1>ภาพรวมตลาด<em>วันนี้</em></h1>
+    <div class="tools">
+      <div class="tog"><button id="cUsd" class="on" onclick="setCur('usd')">USD</button><button id="cThb" onclick="setCur('thb')">THB</button></div>
+      <button class="btn" onclick="loadAll()">↻ รีเฟรช</button>
+      <span class="upd" id="upd"></span>
+    </div>
+  </div>
+
+  <div id="content"><div class="loading"><div class="spin"></div>กำลังโหลดข้อมูลตลาด...</div></div>
+  <p class="disc">ข้อมูลจาก CoinGecko และ Alternative.me · อัปเดตอัตโนมัติทุก 60 วินาที · การลงทุนมีความเสี่ยง ผู้ลงทุนควรศึกษาข้อมูลก่อนตัดสินใจลงทุน · ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุน</p>
+</div>
+
+<script>
+let CUR='usd';
+const SYM={usd:'$',thb:'฿'};
+function setCur(c){CUR=c;document.getElementById('cUsd').classList.toggle('on',c==='usd');document.getElementById('cThb').classList.toggle('on',c==='thb');loadAll()}
+function fmt(n){if(n==null)return '-';if(n>=1e12)return (n/1e12).toFixed(2)+'T';if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(2)+'M';return n.toLocaleString(undefined,{maximumFractionDigits:n<1?6:n<100?2:0})}
+function pct(p){if(p==null)return '<span>-</span>';const c=p>=0?'up':'down';return `<span class="${c}">${p>=0?'▲':'▼'} ${Math.abs(p).toFixed(2)}%</span>`}
+function spark(arr,id){
+  if(!arr||!arr.length)return '';
+  const w=110,h=30,min=Math.min(...arr),max=Math.max(...arr),rng=max-min||1;
+  const pts=arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-((v-min)/rng)*h).toFixed(1)}`).join(' ');
+  const up=arr[arr.length-1]>=arr[0];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${up?'#4ADE80':'#F87171'}" stroke-width="1.6"/></svg>`;
+}
+function gauge(v){
+  const a=(-90+(v/100)*180)*Math.PI/180, cx=44,cy=46,r=34;
+  const nx=cx+r*0.78*Math.sin(a), ny=cy-r*0.78*Math.cos(a);
+  const col=v<=25?'#F87171':v<=45?'#FB923C':v<=55?'#FACC15':v<=75?'#A3E635':'#4ADE80';
+  return `<svg width="88" height="56" viewBox="0 0 88 56">
+    <path d="M 10 46 A 34 34 0 0 1 78 46" fill="none" stroke="rgba(201,169,97,.2)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 10 46 A 34 34 0 0 1 78 46" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(v/100)*107} 200"/>
+    <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#F5F1E8" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="3.4" fill="#C9A961"/>
+  </svg>`;
+}
+const FNG_TH={'Extreme Fear':'กลัวสุดขีด','Fear':'กลัว','Neutral':'กลางๆ','Greed':'โลภ','Extreme Greed':'โลภสุดขีด'};
+async function loadAll(){
+  const el=document.getElementById('content');
+  try{
+    const [mkR,glR,fgR]=await Promise.all([
+      fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=${CUR}&order=market_cap_desc&per_page=10&page=1&sparkline=true&price_change_percentage=24h,7d`),
+      fetch('https://api.coingecko.com/api/v3/global'),
+      fetch('https://api.alternative.me/fng/?limit=1')
+    ]);
+    const mk=await mkR.json(), gl=(await glR.json()).data, fgD=(await fgR.json()).data[0];
+    const fg=+fgD.value, btc=mk.find(c=>c.id==='bitcoin'), eth=mk.find(c=>c.id==='ethereum');
+    const S=SYM[CUR];
+    el.innerHTML=`
+    <div class="cards">
+      <div class="stat"><div class="lb">BITCOIN</div><div class="vl">${S}${fmt(btc.current_price)}</div><div class="ch">${pct(btc.price_change_percentage_24h)} · 24 ชม.</div></div>
+      <div class="stat"><div class="lb">ETHEREUM</div><div class="vl">${S}${fmt(eth.current_price)}</div><div class="ch">${pct(eth.price_change_percentage_24h)} · 24 ชม.</div></div>
+      <div class="stat"><div class="lb">มูลค่าตลาดรวม</div><div class="vl">${S}${fmt(gl.total_market_cap[CUR])}</div><div class="ch">${pct(gl.market_cap_change_percentage_24h_usd)} · 24 ชม.</div></div>
+      <div class="stat"><div class="lb">BTC DOMINANCE</div><div class="vl">${gl.market_cap_percentage.btc.toFixed(1)}%</div><div class="ch"><span style="color:var(--dim)">ETH ${gl.market_cap_percentage.eth.toFixed(1)}%</span></div></div>
+      <div class="stat gauge-card">${gauge(fg)}<div><div class="lb">FEAR & GREED</div><div class="vl">${fg}</div><div class="ch" style="color:var(--gold)">${FNG_TH[fgD.value_classification]||fgD.value_classification}</div></div></div>
+    </div>
+    <div class="tablecard">
+      <h3>Top 10 ตามมูลค่าตลาด</h3>
+      <div style="overflow-x:auto"><table>
+        <tr><th>#</th><th>เหรียญ</th><th>ราคา</th><th>24 ชม.</th><th>7 วัน</th><th class="spark-col">กราฟ 7 วัน</th><th>มูลค่าตลาด</th></tr>
+        ${mk.map(c=>`<tr>
+          <td style="color:var(--dim)">${c.market_cap_rank}</td>
+          <td><div class="coin"><img src="${c.image}" alt=""><span>${c.name} <small>${c.symbol}</small></span></div></td>
+          <td><b>${S}${fmt(c.current_price)}</b></td>
+          <td>${pct(c.price_change_percentage_24h_in_currency)}</td>
+          <td>${pct(c.price_change_percentage_7d_in_currency)}</td>
+          <td class="spark-col">${spark(c.sparkline_in_7d&&c.sparkline_in_7d.price?c.sparkline_in_7d.price.filter((_,i)=>i%4===0):null)}</td>
+          <td>${S}${fmt(c.market_cap)}</td>
+        </tr>`).join('')}
+      </table></div>
+    </div>`;
+    document.getElementById('upd').textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH');
+  }catch(e){
+    el.innerHTML='<div class="errbox">โหลดข้อมูลไม่สำเร็จ (อาจติด rate limit ชั่วคราว)<br><button class="btn" style="margin-top:14px" onclick="loadAll()">ลองอีกครั้ง</button></div>';
+  }
+}
+loadAll();
+setInterval(loadAll,60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ได้รับคำสั่งซื้อแล้ว</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&family=Sarabun:wght@400;600&display=swap">
+<style>
+:root{
+  --navy:#0B1A33; --navy-2:#112445; --navy-3:#1A3158;
+  --cream:#F5F1E8; --orange:#F39A2B; --gold:#C9A961;
+  --on:#F5F1E8; --on-2:#B8C1D6; --on-3:#7F8BA6;
+  --line:rgba(245,241,232,.14); --ok:#4FBF8B;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--navy);color:var(--on);font-family:Sarabun,"Noto Sans Thai",system-ui,sans-serif;font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bai Jamjuree","Noto Sans Thai",sans-serif;margin:0;line-height:1.3;text-wrap:balance}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:720px;margin:0 auto;padding:44px 20px 90px;display:flex;flex-direction:column;gap:22px}
+
+.hero{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.tick{width:66px;height:66px;border-radius:50%;background:rgba(79,191,139,.15);border:2px solid var(--ok);display:grid;place-items:center;color:var(--ok);font-size:31px;animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+h1{font-size:clamp(25px,4.2vw,34px)}
+.hero p{color:var(--on-2);max-width:48ch}
+
+.ord{background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.noline{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.noline .k{font-size:13.5px;color:var(--on-3)}
+.noline .no{font-family:"Bai Jamjuree",sans-serif;font-size:clamp(22px,4vw,28px);font-weight:700;color:var(--orange);letter-spacing:.04em}
+.cp{background:transparent;border:1px solid var(--line);color:var(--on-2);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .16s}
+.cp:hover{border-color:var(--orange);color:var(--on)}
+.cp:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cp.done{border-color:var(--ok);color:var(--ok)}
+.rows{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.r{display:flex;justify-content:space-between;gap:14px;font-size:15px}
+.r span{color:var(--on-3)}
+.r b{font-family:"Bai Jamjuree",sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.r b.amt{color:var(--orange);font-size:18px}
+
+.warn{border:1px solid var(--orange);background:rgba(243,154,43,.09);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.warn h2{font-size:18px;color:var(--orange)}
+.warn p{color:var(--on-2);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:"Bai Jamjuree",sans-serif;font-weight:700;font-size:17px;padding:16px 26px;border-radius:10px;border:none;cursor:pointer;background:var(--orange);color:var(--navy);text-decoration:none;transition:background .15s,transform .12s;width:100%;line-height:1.25}
+.btn:hover{background:#FFB04A}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.next{display:flex;flex-direction:column;gap:0}
+.next h2{font-size:19px;margin-bottom:6px}
+.st{display:grid;grid-template-columns:30px 1fr;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:none}
+.st i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--navy-3);color:var(--on-2);display:grid;place-items:center;font-family:"Bai Jamjuree",sans-serif;font-weight:700;font-size:14px}
+.st.on i{background:var(--ok);color:#06281a}
+.st b{font-family:"Bai Jamjuree",sans-serif;display:block;font-size:16px}
+.st span{font-size:14.5px;color:var(--on-3)}
+.hint{font-size:13.5px;color:var(--on-3);text-align:center;line-height:1.7}
+footer{border-top:1px solid var(--line);padding-top:20px;text-align:center;font-size:12.5px;color:var(--on-3);line-height:1.7}
+.empty{background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:26px;text-align:center;display:flex;flex-direction:column;gap:14px}
+@media (max-width:560px){.ord,.warn,.empty{padding:18px 16px}}
+.acts2{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.acts2 .btn{width:auto;flex:1 1 220px}
+.acts2 .btn-alt{background:transparent;border:1px solid rgba(247,243,234,.34);color:var(--on);font-size:16px}
+.acts2 .btn-alt:hover{background:rgba(247,243,234,.08)}
+pre[data-msgbox]{white-space:pre-wrap;word-break:break-word;margin:14px 0 0;padding:14px 16px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(247,243,234,.14);font-family:inherit;font-size:13.5px;line-height:1.75;color:var(--on-2)}
+@media(max-width:560px){.acts2 .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<div class="hero">
+  <div class="tick">✓</div>
+  <h1 data-h1>ได้รับคำสั่งซื้อของคุณแล้ว</h1>
+  <p data-sub>เก็บเลขที่คำสั่งซื้อไว้อ้างอิง แอดมินจะตรวจสลิปและยืนยันยอดกลับไปทาง LINE ภายใน 24 ชั่วโมง</p>
+</div>
+
+<div data-has hidden>
+  <div class="ord">
+    <div class="noline">
+      <div><div class="k">เลขที่คำสั่งซื้อ</div><div class="no" data-no>BK-000000-XXXX</div></div>
+      <button class="cp" data-copyno>คัดลอกเลขที่</button>
+    </div>
+    <div class="rows">
+      <div class="r"><span>แพ็กเกจ</span><b data-pkg>-</b></div>
+      <div class="r"><span>ยอดที่ต้องโอน</span><b class="amt"><span data-amt>-</span> บาท</b></div>
+      <div class="r"><span>ชื่อผู้สั่งซื้อ</span><b data-nm>-</b></div>
+      <div class="r"><span>อีเมลรับของแถม</span><b data-em style="font-family:Sarabun,sans-serif;font-weight:600;word-break:break-all">-</b></div>
+      <div class="r"><span>วันที่สั่งซื้อ</span><b data-at>-</b></div>
+    </div>
+  </div>
+
+  <div class="warn" style="margin-top:18px">
+    <h2>ยังไม่จบขั้นตอน ถ้ายังไม่ได้ส่งสลิป</h2>
+    <p>คำสั่งซื้อจะสมบูรณ์เมื่อแอดมินเห็นสลิปโอนเงินของคุณ เปิด LINE แล้ววางข้อความสั่งซื้อลงในแชท พร้อมแนบสลิป ถ้าหน้าต่าง LINE ไม่ได้เปิดขึ้นมา หรือปิดไปก่อน กดปุ่มนี้ได้เลย</p>
+    <div class="acts2">
+      <a class="btn" data-again href="#">เปิด LINE เพื่อส่งสลิป →</a>
+      <button class="btn btn-alt" type="button" data-copymsg>คัดลอกข้อความสั่งซื้อ</button>
+    </div>
+    <pre data-msgbox hidden></pre>
+  </div>
+</div>
+
+<div class="empty" data-none hidden>
+  <h2>ยังไม่มีข้อมูลคำสั่งซื้อในเครื่องนี้</h2>
+  <p style="color:var(--on-2)">อาจเป็นเพราะเปิดจากเครื่องอื่น หรือล้างข้อมูลเบราว์เซอร์ไปแล้ว เริ่มสั่งซื้อใหม่ได้ที่หน้าสั่งซื้อ</p>
+  <a class="btn" href="/checkout.html">ไปหน้าสั่งซื้อ →</a>
+</div>
+
+<div class="ord next">
+  <h2>ขั้นต่อไปเป็นอย่างไร</h2>
+  <div class="st on"><i>✓</i><div><b>คุณกรอกข้อมูลสั่งซื้อแล้ว</b><span>เก็บเลขที่คำสั่งซื้อกับข้อมูลจัดส่งไว้เรียบร้อย พร้อมส่งให้ทีมงานในขั้นถัดไป</span></div></div>
+  <div class="st"><i>2</i><div><b>ส่งสลิปในแชท LINE</b><span>แนบรูปสลิปโอนเงินในแชทเดิม แล้วรอทีมงานตอบกลับ</span></div></div>
+  <div class="st"><i>3</i><div><b>แอดมินยืนยันยอด</b><span>ภายใน 24 ชั่วโมง คุณจะได้รับการยืนยันในแชท LINE</span></div></div>
+  <div class="st"><i>4</i><div><b>รับของแถมออนไลน์ทางอีเมล</b><span>คลาสออนไลน์ และไฟล์คำนวณแผน ทีมงานจัดส่งไปที่อีเมลที่คุณกรอกไว้ ภายใน 2 สัปดาห์</span></div></div>
+  <div class="st"><i>5</i><div><b>รับเล่มจริงถึงบ้าน</b><span>ส่งทั่วประเทศไทย ค่าส่ง 50 บาท พร้อมลายเซ็นผู้เขียน และแจ้งเลขพัสดุในแชท</span></div></div>
+</div>
+
+<p class="hint">ถ้าครบ 24 ชั่วโมงแล้วยังไม่มีใครตอบ ทักถามในแชทเดิมพร้อมเลขที่คำสั่งซื้อได้เลย</p>
+
+<footer>© 2569 GoodLuck InvestNow · ความลับบิทคอยน์ สร้างชีวิตใน 8 ปี</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const OKEY='gl_order_v1';
+const QKEY='gl_queue_v1';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyctXUNe8a13quLnTrt6yI_EvgnQoHPp2rANsVyvLbcEAy4uOzRlXkVcNgzR4l40Xe2/exec';   // ใส่ URL เดียวกับใน checkout.html เพื่อให้ส่งซ้ำอัตโนมัติได้
+function flushQueue(){
+  if(!SHEET_URL) return;
+  let q=[]; try{ q=JSON.parse(localStorage.getItem(QKEY)||'[]'); }catch(e){ return; }
+  if(!q.length) return;
+  const item=q[0];
+  const ac=('AbortController' in window)?new AbortController():null;
+  if(ac) setTimeout(()=>ac.abort(),9000);
+  fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(item),signal:ac?ac.signal:undefined,redirect:'follow'})
+    .then(r=>{ if(!r.ok) throw 0;
+      try{
+        const rest=JSON.parse(localStorage.getItem(QKEY)||'[]').filter(x=>x.no!==item.no);
+        localStorage.setItem(QKEY,JSON.stringify(rest));
+        if(rest.length) flushQueue();
+      }catch(e){}
+    }).catch(()=>{});
+}
+flushQueue();
+const nf=new Intl.NumberFormat('th-TH');
+let d=null;
+try{ d=JSON.parse(localStorage.getItem(OKEY)||'null'); }catch(e){}
+
+if(d&&d.no){
+  $('[data-has]').hidden=false;
+  $('[data-no]').textContent=d.no;
+  $('[data-pkg]').textContent=d.pkg||'-';
+  $('[data-amt]').textContent=d.amt?nf.format(d.amt):'-';
+  $('[data-nm]').textContent=d.nm||'-';
+  $('[data-em]').textContent=d.em||'-';
+  try{
+    $('[data-at]').textContent=new Date(d.at).toLocaleString('th-TH',{dateStyle:'long',timeStyle:'short'});
+  }catch(e){ $('[data-at]').textContent='-'; }
+  if(d.msg){
+    /* ใช้ลิงก์เพิ่มเพื่อนเป็นหลักในหน้านี้ เพราะเปิดได้ชัวร์ทุกเครื่อง ข้อความมีให้คัดลอกอยู่แล้ว */
+    $('[data-again]').href=d.add||d.href||('https://line.me/R/oaMessage/'+encodeURIComponent(d.line||'')+'/?'+encodeURIComponent(d.msg));
+    $('[data-again]').target='_blank'; $('[data-again]').rel='noopener';
+    const mb=$('[data-msgbox]'); if(mb) mb.textContent=d.msg;
+  }
+  document.title='คำสั่งซื้อ '+d.no+' · ความลับบิทคอยน์';
+}else{
+  $('[data-none]').hidden=false;
+  $('[data-h1]').textContent='ขอบคุณที่สนใจสั่งซื้อหนังสือ';
+  $('[data-sub]').textContent='ถ้าคุณเพิ่งส่งข้อมูลทาง LINE ถือว่าทีมงานได้รับแล้ว เหลือเพียงส่งสลิปโอนเงินในแชทเดิม';
+}
+
+const cm=$('[data-copymsg]');
+if(cm) cm.addEventListener('click',()=>{
+  const mb=$('[data-msgbox]');
+  const txt=(d&&d.msg)||'';
+  if(!txt) return;
+  if(mb) mb.hidden=false;
+  const done=()=>{cm.textContent='คัดลอกแล้ว';setTimeout(()=>{cm.textContent='คัดลอกข้อความสั่งซื้อ'},1800);};
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);}else fb();
+});
+
+const btn=$('[data-copyno]');
+if(btn) btn.addEventListener('click',()=>{
+  const txt=$('[data-no]').textContent.trim();
+  const done=()=>{btn.textContent='คัดลอกแล้ว';btn.classList.add('done');setTimeout(()=>{btn.textContent='คัดลอกเลขที่';btn.classList.remove('done')},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);}else fb();
+  function fb(){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+});
+})();
+</script>
+
+</body>
+</html>

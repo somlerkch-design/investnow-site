@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คำนวณแผนเกษียณด้วยบิตคอยน์ แจกฟรี | GoodLuck InvestNow</title>
+<meta name="description" content="เครื่องคำนวณแผนเกษียณด้วยบิตคอยน์ แจกฟรี ใส่เงินก้อนแรกกับเงินต่อเดือน แล้วดูว่าถอนใช้ได้เดือนละเท่าไรตลอด 30 ปี พร้อมสามกรณีที่ตลาดให้ผลต่างกัน">
+<meta property="og:title" content="คำนวณแผนเกษียณด้วยบิตคอยน์ แจกฟรี">
+<meta property="og:description" content="ใส่ตัวเลขของคุณ แล้วดูว่าอีก 14 ปีจะถอนใช้ได้เดือนละเท่าไร โดย GoodLuck InvestNow">
+<meta property="og:image" content="https://investnow.co.th/cover-secret.jpg">
+<meta property="og:url" content="https://investnow.co.th/bitcoin-retirement-plan.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#001F3D; --navy-2:#00294f; --navy-3:#0a3560;
+  --gold:#C9A961; --gold-soft:#e2cfa0; --cream:#F7F3EA;
+  --btc:#F7931A; --ink:#12233a; --line:rgba(201,169,97,.28);
+  /* ordinal ramp for the three growth cases (validated, light surface #F7F3EA) */
+  --s1:#CE9C3C; --s2:#9E5F08; --s3:#5F3000;
+  --surface:#F7F3EA; --ink-2:#4a5a70; --ink-3:#76839a; --hair:#e2dac6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:'Noto Sans Thai',sans-serif;background:var(--navy);color:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+.display{font-family:'Playfair Display','Noto Sans Thai',serif}
+.label{font-family:'Antonio',sans-serif;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),#F7931A);z-index:200;width:0;box-shadow:0 0 12px rgba(201,169,97,.6)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(0,31,61,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .name{font-family:'Antonio',sans-serif;letter-spacing:.18em;font-size:15px;color:var(--gold)}
+.clover{font-size:20px}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:14.5px}
+.nav-links a{color:rgba(247,243,234,.85);transition:color .2s}
+.nav-links a:hover,.nav-links a.on{color:var(--gold)}
+.menu-toggle{display:none;background:none;border:none;color:var(--gold);font-size:24px;cursor:pointer}
+.btn{display:inline-block;padding:12px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:all .25s;cursor:pointer;border:none;font-family:inherit}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-soft);transform:translateY(-1px)}
+.btn-line{border:1.5px solid var(--gold);color:var(--gold);background:transparent}
+.btn-line:hover{background:rgba(201,169,97,.12)}
+.btn-sm{padding:9px 20px;font-size:13.5px}
+section{padding:80px 0}
+.sec-label{color:var(--gold);font-size:13px;margin-bottom:14px}
+h2.sec-title{font-size:clamp(26px,3.4vw,40px);line-height:1.35;font-weight:700;margin-bottom:16px}
+.sec-intro{color:rgba(247,243,234,.8);max-width:680px;font-weight:300;font-size:17px}
+
+/* hero */
+.top{padding:150px 0 60px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -10% -60% 30%;height:80%;background:radial-gradient(ellipse at 50% 100%,rgba(247,147,26,.16),transparent 62%);pointer-events:none}
+.top h1{font-size:clamp(30px,4.6vw,52px);line-height:1.3;font-weight:700;position:relative}
+.top h1 .g{color:var(--gold)}
+.top .sub{margin-top:22px;font-size:clamp(16px,1.6vw,19px);color:rgba(247,243,234,.82);max-width:660px;font-weight:300}
+.freebadge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(201,169,97,.1);color:var(--gold);border-radius:999px;padding:7px 16px;font-size:13.5px;margin-bottom:20px}
+
+/* calculator shell */
+.tool{background:var(--surface);color:var(--ink);border-radius:20px;padding:30px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.modes{display:flex;gap:8px;background:#ece4d2;padding:5px;border-radius:999px;margin-bottom:26px}
+.modes button{flex:1;background:transparent;border:none;border-radius:999px;padding:11px 14px;font-family:'Noto Sans Thai',sans-serif;font-weight:600;font-size:15px;color:var(--ink-2);cursor:pointer;transition:all .2s;line-height:1.3}
+.modes button[aria-selected="true"]{background:var(--navy);color:var(--cream)}
+.modes button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:34px;align-items:start}
+.grid>*{min-width:0}
+.ctl,.f,.ibox{min-width:0}
+.ctl{display:flex;flex-direction:column;gap:22px}
+.f>label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.f .hint{font-size:13px;color:var(--ink-3);font-weight:400;display:block;margin-top:2px}
+.ibox{display:flex;align-items:center;gap:10px;border:1.5px solid var(--hair);background:#fff;border-radius:12px;padding:10px 14px}
+.ibox:focus-within{border-color:var(--gold)}
+.ibox input{border:none;outline:none;font-family:'Antonio',sans-serif;font-size:26px;font-weight:600;color:var(--navy);width:100%;min-width:0;background:transparent;font-variant-numeric:tabular-nums}
+.ibox span{font-size:14px;color:var(--ink-3);white-space:nowrap}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chips button{background:#fff;border:1px solid var(--hair);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink-2);transition:all .18s}
+.chips button:hover{border-color:var(--gold);color:var(--navy)}
+.chips button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.yrs{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--hair);padding-top:18px}
+.yr label{font-size:13.5px;color:var(--ink-2);display:block;margin-bottom:5px}
+.yr .row{display:flex;align-items:center;gap:8px}
+.yr button{width:30px;height:30px;border-radius:8px;border:1px solid var(--hair);background:#fff;cursor:pointer;font-size:16px;color:var(--navy);line-height:1}
+.yr button:hover{border-color:var(--gold)}
+.yr b{font-family:'Antonio',sans-serif;font-size:19px;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.infl{display:flex;align-items:flex-start;gap:10px;border-top:1px solid var(--hair);padding-top:16px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.infl input{margin-top:5px;accent-color:var(--navy);width:17px;height:17px}
+
+/* results */
+.hero-res{background:var(--navy);color:var(--cream);border-radius:16px;padding:24px 26px;margin-bottom:18px}
+.hero-res .k{font-size:14px;color:rgba(247,243,234,.7)}
+.hero-res .v{font-family:'Antonio',sans-serif;font-size:clamp(38px,5.4vw,58px);font-weight:700;color:var(--gold);line-height:1.02;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.hero-res .u{font-size:15px;color:rgba(247,243,234,.75)}
+.hero-res .adj{margin-top:12px;padding-top:12px;border-top:1px solid rgba(201,169,97,.25);font-size:14px;color:rgba(247,243,234,.8)}
+.hero-res .adj b{color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;border:1px solid var(--hair);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:440px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--hair);font-size:14.5px}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#f3ecdd;font-family:'Antonio',sans-serif;letter-spacing:.04em;font-size:13px;color:var(--ink);font-weight:600}
+tbody tr:last-child td{border-bottom:none}
+td.em{font-weight:700;color:var(--navy)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.putin{font-size:14px;color:var(--ink-2);margin-top:14px}
+.putin b{font-family:'Antonio',sans-serif;font-size:17px;color:var(--navy);font-variant-numeric:tabular-nums}
+
+/* chart */
+.chartbox{margin-top:24px;border-top:1px solid var(--hair);padding-top:22px}
+.chart-h{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.chart-h h3{font-size:17px;font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+#chart{width:100%;height:300px;display:block;touch-action:pan-y}
+#chart text{font-family:'Noto Sans Thai',sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);opacity:0;transition:opacity .12s;z-index:5;min-width:150px}
+.tip .ty{font-family:'Antonio',sans-serif;color:var(--gold);font-size:13px;letter-spacing:.06em;margin-bottom:5px}
+.tip .tr{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.cwrap{position:relative}
+details.tv{margin-top:16px}
+details.tv summary{cursor:pointer;font-size:14px;color:var(--ink-2);font-weight:600}
+details.tv summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* notes / assumptions */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:32px}
+.nc{border:1px solid var(--line);border-radius:16px;padding:24px;background:rgba(255,255,255,.03)}
+.nc h3{font-size:18px;font-weight:600;color:var(--gold);margin-bottom:8px}
+.nc p{color:rgba(247,243,234,.78);font-size:15px;font-weight:300}
+.asum{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:26px;background:rgba(0,0,0,.15)}
+.asum h3{font-size:18px;margin-bottom:12px;color:var(--gold)}
+.asum ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.asum li{padding-left:20px;position:relative;color:rgba(247,243,234,.8);font-weight:300;font-size:15px}
+.asum li::before{content:"·";position:absolute;left:6px;color:var(--gold);font-weight:700}
+.warn{margin-top:22px;font-size:13.5px;color:rgba(247,243,234,.6);font-weight:300;line-height:1.65;max-width:76ch}
+
+/* book strip */
+.book{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(247,147,26,.06)}
+.book .in{display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:34px 0}
+.book p{max-width:54ch;font-weight:300;color:rgba(247,243,234,.85)}
+.book b{color:var(--gold);font-weight:600}
+
+footer{background:#001528;border-top:1px solid var(--line);padding:56px 0 32px;font-size:14px}
+.f-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.f-desc{color:rgba(247,243,234,.65);max-width:320px;margin-top:12px;font-weight:300}
+footer h4{font-family:'Antonio',sans-serif;letter-spacing:.14em;font-size:13px;color:var(--gold);margin-bottom:14px}
+footer .f-cols a{display:block;color:rgba(247,243,234,.72);padding:3px 0;transition:color .2s}
+footer .f-cols a:hover{color:var(--gold)}
+.f-bottom{margin-top:44px;padding-top:24px;border-top:1px solid rgba(201,169,97,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:rgba(247,243,234,.5);font-size:12.5px}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy-2);flex-direction:column;padding:18px 24px;gap:16px;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+  .f-cols{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:560px){
+  .tool{padding:20px 16px;border-radius:16px}
+  .top{padding:120px 0 48px}
+  section{padding:60px 0}
+  .modes{flex-direction:column;border-radius:14px}
+  .modes button{border-radius:10px}
+  .yrs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="/"><span class="clover">🍀</span> <span class="name">GOODLUCK&nbsp;INVESTNOW</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="/#about">รู้จัก Luck</a>
+      <a href="/#projects">คอร์ส</a>
+      <a href="/#books">หนังสือ</a>
+      <a class="on" href="/bitcoin-retirement-plan.html">คำนวณแผนเกษียณ</a>
+      <a href="/#content">บทความ &amp; วิเคราะห์</a>
+      <a class="btn btn-gold btn-sm" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">คุยกับ Luck</a>
+    </div>
+    <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<header class="top">
+  <div class="container">
+    <div class="freebadge">🍀 แจกฟรี ใช้ได้เลย ไม่ต้องลงทะเบียน</div>
+    <h1 class="display">คำนวณแผนเกษียณ<br><span class="g">ด้วยบิตคอยน์</span></h1>
+    <p class="sub">ใส่เงินก้อนแรกที่มี กับเงินที่ใส่ได้ทุกเดือน แล้วดูว่าอีกสิบสี่ปีจะถอนออกมาใช้ได้เดือนละเท่าไร ตลอดสามสิบปี เครื่องนี้คิดสามกรณีพร้อมกัน เพื่อให้เห็นทั้งตอนที่ตลาดใจดีและตอนที่ตลาดให้น้อยกว่าที่หวัง</p>
+  </div>
+</header>
+
+<section style="padding-top:10px">
+  <div class="container">
+    <div class="tool">
+      <div class="modes" role="tablist">
+        <button role="tab" aria-selected="true" data-mode="fwd">ใส่เท่านี้ ได้เท่าไร</button>
+        <button role="tab" aria-selected="false" data-mode="rev">อยากได้เท่านี้ ต้องใส่เท่าไร</button>
+      </div>
+
+      <div class="grid">
+        <div class="ctl">
+          <div class="f">
+            <label for="lump">เงินก้อนแรกที่มีวันนี้<span class="hint">ใส่ 0 ได้ถ้าเริ่มจากศูนย์</span></label>
+            <div class="ibox"><input id="lump" type="number" min="0" step="10000" value="300000" inputmode="numeric"><span>บาท</span></div>
+            <div class="chips">
+              <button data-lump="0">0</button><button data-lump="100000">1 แสน</button>
+              <button data-lump="300000">3 แสน</button><button data-lump="500000">5 แสน</button>
+              <button data-lump="1000000">1 ล้าน</button>
+            </div>
+          </div>
+
+          <div class="f" data-only="fwd">
+            <label for="mo">ใส่เพิ่มทุกเดือน<span class="hint">เงินเท่าเดิมทุกเดือน ไม่ต้องเดาว่าวันไหนถูก</span></label>
+            <div class="ibox"><input id="mo" type="number" min="0" step="500" value="5000" inputmode="numeric"><span>บาท/เดือน</span></div>
+            <div class="chips">
+              <button data-mo="3000">วันละ 100</button><button data-mo="4500">วันละ 150</button>
+              <button data-mo="6000">วันละ 200</button><button data-mo="9000">วันละ 300</button>
+              <button data-mo="15000">วันละ 500</button>
+            </div>
+          </div>
+
+          <div class="f" data-only="rev" hidden>
+            <label for="target">อยากถอนใช้เดือนละ<span class="hint">เงินที่อยากได้ใช้ทุกเดือนหลังเกษียณ</span></label>
+            <div class="ibox"><input id="target" type="number" min="1000" step="1000" value="30000" inputmode="numeric"><span>บาท/เดือน</span></div>
+            <div class="chips">
+              <button data-t="15000">15,000</button><button data-t="30000">30,000</button>
+              <button data-t="50000">50,000</button><button data-t="80000">80,000</button>
+            </div>
+          </div>
+
+          <div class="yrs">
+            <div class="yr"><label>ปีที่เติมเงิน</label><div class="row"><button data-step="-1" data-k="acc" aria-label="ลดปีที่เติมเงิน">−</button><b data-v="acc">8</b><button data-step="1" data-k="acc" aria-label="เพิ่มปีที่เติมเงิน">+</button></div></div>
+            <div class="yr"><label>ปีที่ถือต่อ</label><div class="row"><button data-step="-1" data-k="hold" aria-label="ลดปีที่ถือต่อ">−</button><b data-v="hold">6</b><button data-step="1" data-k="hold" aria-label="เพิ่มปีที่ถือต่อ">+</button></div></div>
+          </div>
+
+          <label class="infl"><input type="checkbox" id="infl"><span>แสดงตัวเลขเทียบเป็นเงินวันนี้ด้วย คิดที่เงินเฟ้อปีละ 3% เพราะเงินหนึ่งหมื่นในอีกสิบสี่ปีซื้อของได้น้อยกว่าหนึ่งหมื่นวันนี้</span></label>
+        </div>
+
+        <div>
+          <div class="hero-res">
+            <div class="k" data-hk>ถอนใช้ได้เดือนละ ถ้าตลาดให้ผลตามค่าเฉลี่ยเดิมปีละ 20%</div>
+            <div class="v" data-hv>0</div>
+            <div class="u" data-hu>บาทต่อเดือน ต่อเนื่อง 30 ปี</div>
+            <div class="adj" data-adj hidden>เทียบเป็นเงินวันนี้ประมาณ <b data-hadj>0</b> บาทต่อเดือน</div>
+          </div>
+
+          <div class="tw">
+            <table>
+              <thead><tr><th data-ch>ถ้าราคาโตเฉลี่ย</th><th>เงินเมื่อครบปีที่ <span data-y1>8</span></th><th>ถือต่อถึงปีที่ <span data-y2>14</span></th><th data-c4>ถอนได้/เดือน</th></tr></thead>
+              <tbody data-tbody></tbody>
+            </table>
+          </div>
+          <div class="putin" data-putin></div>
+
+          <div class="chartbox">
+            <div class="chart-h">
+              <h3>เงินเติบโตอย่างไรในแต่ละปี</h3>
+              <div class="legend">
+                <span><i class="dot" style="background:var(--s1)"></i>12%</span>
+                <span><i class="dot" style="background:var(--s2)"></i>15%</span>
+                <span><i class="dot" style="background:var(--s3)"></i>20%</span>
+              </div>
+            </div>
+            <div class="cwrap">
+              <svg id="chart" role="img" aria-label="กราฟเส้นแสดงเงินที่เติบโตในแต่ละปี สามกรณีที่ราคาโตเฉลี่ยปีละ 12 15 และ 20 เปอร์เซ็นต์"></svg>
+              <div class="tip" data-tip></div>
+            </div>
+            <details class="tv"><summary>ดูเป็นตารางรายปี</summary><div class="tw" style="margin-top:12px"><table><thead><tr><th>สิ้นปีที่</th><th>12%</th><th>15%</th><th>20%</th></tr></thead><tbody data-ytbody></tbody></table></div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="sec-label label">อ่านผลยังไง</div>
+    <h2 class="sec-title display">สามอย่างที่ตัวเลขนี้บอกคุณ</h2>
+    <div class="cards">
+      <div class="nc"><h3>ก้อนแรกทำงานหนักที่สุด</h3><p>ลองใส่ก้อนแรกเพิ่มหนึ่งแสน แล้วดูช่องขวาสุดขยับ เงินที่ใส่ตอนเริ่มมีเวลาโตนานกว่าเงินเดือนสุดท้ายหลายปี</p></div>
+      <div class="nc"><h3>ปีที่ถือต่อแทบไม่มีต้นทุน</h3><p>กดเพิ่มปีที่ถือต่อจากหกเป็นแปด โดยไม่ใส่เงินเพิ่มแม้บาทเดียว ตัวเลขที่ถอนได้จะขยับขึ้นชัดเจน นี่คือช่วงที่คนส่วนใหญ่มองข้าม</p></div>
+      <div class="nc"><h3>ดูกรณี 12% ให้ชินตา</h3><p>วางแผนจริงควรใช้ช่องซ้ายเป็นหลัก ถ้าแผนยังไหวที่ 12% แล้วตลาดให้มากกว่านั้น ส่วนเกินคือของแถม</p></div>
+    </div>
+
+    <div class="asum">
+      <h3>ข้อสมมติที่เครื่องนี้ใช้</h3>
+      <ul>
+        <li>ช่วงเติมเงินคิดว่าใส่เงินเท่าเดิมทุกเดือนจนครบจำนวนปีที่ตั้งไว้ แล้วหยุดใส่</li>
+        <li>ช่วงถือต่อคือปล่อยไว้เฉยๆ ไม่ใส่เพิ่มและไม่ถอนออก</li>
+        <li>ช่วงถอนคิดที่สามสิบปี โดยเงินส่วนที่ยังไม่ถอนโตต่อในอัตราอนุรักษ์นิยมปีละ 3% เพราะช่วงถอนต้องระวังปีที่ราคาตกเป็นพิเศษ</li>
+        <li>ราคาโตแบบสม่ำเสมอทุกปี ซึ่งของจริงไม่เป็นอย่างนั้น ราคาบิตคอยน์ขึ้นลงแรงและเคยลงเกินครึ่งหลายครั้ง</li>
+        <li>ตัวเลขยังไม่รวมภาษีและค่าธรรมเนียมการซื้อขาย</li>
+      </ul>
+    </div>
+    <p class="warn">เครื่องคำนวณนี้ทำขึ้นเพื่อการศึกษาและการวางกรอบความคิด ไม่ใช่คำแนะนำการลงทุน บิตคอยน์เป็นของที่ราคาขึ้นลงแรงมากและอาจขาดทุนได้อย่างมีนัยสำคัญ ผลตอบแทนในอดีตไม่รับประกันผลในอนาคต ผู้อ่านควรศึกษาข้อมูลและตัดสินใจด้วยตัวเอง หรือปรึกษาผู้วางแผนการเงินที่มีใบอนุญาตก่อนลงทุน</p>
+  </div>
+</section>
+
+<div class="book">
+  <div class="container in">
+    <p>เครื่องนี้ให้ตัวเลขปลายทาง ส่วนวิธีเดินไปถึงทีละขั้น ตั้งแต่ซื้อครั้งแรก เก็บรักษาให้ปลอดภัย ถือผ่านวันที่ราคาลงแรง จนถึงจังหวะทยอยถอน อยู่ในหนังสือ <b>ความลับบิทคอยน์ สร้างชีวิตใน 8 ปี</b></p>
+    <a class="btn btn-line" href="/#books">ดูหนังสือ</a>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="f-cols">
+      <div>
+        <a class="brand" href="/"><span class="clover">🍀</span> <span class="name">GOODLUCK INVESTNOW</span></a>
+        <p class="f-desc">เปลี่ยนคุณจาก "คนที่อยากลงทุน" เป็น "นักลงทุนที่มีระบบ" ด้วย Investor DNA และ AI ที่ปรึกษาส่วนตัว</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="/#about">รู้จัก Luck</a>
+        <a href="/#projects">คอร์ส</a>
+        <a href="/analysis.html">วิเคราะห์ตลาด</a>
+        <a href="/btc-analysis.html">BTC Analysis</a>
+      </div>
+      <div>
+        <h4>ติดต่อ &amp; ติดตาม</h4>
+        <a href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">LINE Official</a>
+        <a href="https://www.youtube.com/@goodluckinvestnow" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/goodluckinvestnow" target="_blank" rel="noopener">Facebook</a>
+        <a href="/#contact">ร่วมงานกับ Luck</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 GoodLuck InvestNow · สร้างโดยสมฤกษ์ (Luck)</span>
+      <span>การลงทุนมีความเสี่ยง ผู้ลงทุนควรศึกษาข้อมูลก่อนตัดสินใจลงทุน</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const nf=new Intl.NumberFormat('th-TH',{maximumFractionDigits:0});
+const CASES=[{g:0.12,k:'12%',c:'var(--s1)',n:'ระวัง'},{g:0.15,k:'15%',c:'var(--s2)',n:'กลาง'},{g:0.20,k:'20%',c:'var(--s3)',n:'ฐาน'}];
+const WYEARS=30, WRATE=0.03, INFL=0.03;
+const S={mode:'fwd',lump:300000,mo:5000,target:30000,acc:8,hold:6,infl:false};
+
+function money(n){
+  if(!isFinite(n)||n<0) n=0;
+  if(n>=1e6) return (n/1e6).toFixed(n>=1e7?1:2).replace(/\.0+$/,'')+' ล้าน';
+  return nf.format(Math.round(n));
+}
+const wf=()=>{const rm=Math.pow(1+WRATE,1/12)-1; return rm/(1-Math.pow(1+rm,-WYEARS*12));};
+function fv(lump,mo,g,years){
+  const gm=Math.pow(1+g,1/12)-1, m=years*12;
+  return lump*Math.pow(1+g,years)+(gm?mo*((Math.pow(1+gm,m)-1)/gm):mo*m);
+}
+function needMonthly(lump,g,target){
+  const y14=target/wf(), y8=y14/Math.pow(1+g,S.hold);
+  const gm=Math.pow(1+g,1/12)-1, m=S.acc*12;
+  const rest=y8-lump*Math.pow(1+g,S.acc);
+  if(rest<=0) return 0;
+  return rest*gm/(Math.pow(1+gm,m)-1);
+}
+function series(lump,mo,g){
+  const out=[]; const T=S.acc+S.hold;
+  for(let t=0;t<=T;t++) out.push(t<=S.acc?fv(lump,mo,g,t):fv(lump,mo,g,S.acc)*Math.pow(1+g,t-S.acc));
+  return out;
+}
+
+/* ---------- render ---------- */
+let LAST=[];
+function render(){
+  const T=S.acc+S.hold;
+  $('[data-y1]').textContent=S.acc; $('[data-y2]').textContent=T;
+  const rows=CASES.map(c=>{
+    const mo = S.mode==='fwd' ? S.mo : needMonthly(S.lump,c.g,S.target);
+    const s=series(S.lump,mo,c.g);
+    const y8=s[S.acc], y14=s[T];
+    const pmt = S.mode==='fwd' ? y14*wf() : S.target;
+    return {...c,mo,s,y8,y14,pmt};
+  });
+  LAST=rows;
+  const base=rows[2];
+  const defl=Math.pow(1+INFL,T);
+
+  if(S.mode==='fwd'){
+    $('[data-hk]').textContent='ถอนใช้ได้เดือนละ ถ้าราคาโตเฉลี่ยปีละ 20%';
+    $('[data-hv]').textContent=nf.format(Math.round(base.pmt));
+    $('[data-hu]').textContent='บาทต่อเดือน ต่อเนื่อง '+WYEARS+' ปี';
+    $('[data-c4]').textContent='ถอนได้/เดือน';
+    $('[data-ch]').textContent='ถ้าราคาโตเฉลี่ย';
+    $('[data-putin]').innerHTML='เงินที่คุณใส่จริงทั้งหมด <b>'+nf.format(S.lump+S.mo*S.acc*12)+'</b> บาท ตลอด '+S.acc+' ปี';
+  }else{
+    $('[data-hk]').textContent='ต้องใส่เดือนละ เพื่อถอนใช้ '+nf.format(S.target)+' บาท/เดือน ถ้าราคาโตเฉลี่ยปีละ 20%';
+    $('[data-hv]').textContent=nf.format(Math.round(base.mo));
+    $('[data-hu]').textContent='บาทต่อเดือน เป็นเวลา '+S.acc+' ปี';
+    $('[data-c4]').textContent='ต้องใส่/เดือน';
+    $('[data-ch]').textContent='ถ้าราคาโตเฉลี่ย';
+    $('[data-putin]').innerHTML='ถ้าราคาโตเฉลี่ยปีละ 12% ต้องใส่เดือนละ <b>'+nf.format(Math.round(rows[0].mo))+'</b> บาท ซึ่งเป็นตัวเลขที่ปลอดภัยกว่าในการวางแผน';
+  }
+  const adj=$('[data-adj]');
+  if(S.infl && S.mode==='fwd'){ adj.hidden=false; $('[data-hadj]').textContent=nf.format(Math.round(base.pmt/defl)); }
+  else adj.hidden=true;
+
+  $('[data-tbody]').innerHTML=rows.map(r=>
+    '<tr><td><i class="dot" style="background:'+r.c+'"></i>'+r.k+' <span style="color:var(--ink-3);font-size:13px">'+r.n+'</span></td>'+
+    '<td>'+money(r.y8)+'</td><td>'+money(r.y14)+'</td>'+
+    '<td class="em">'+(S.mode==='fwd'?nf.format(Math.round(r.pmt)):nf.format(Math.round(r.mo)))+
+    (S.infl&&S.mode==='fwd'?'<div style="font-weight:400;color:var(--ink-3);font-size:12.5px">เงินวันนี้ '+nf.format(Math.round(r.pmt/defl))+'</div>':'')+'</td></tr>').join('');
+
+  $('[data-ytbody]').innerHTML=Array.from({length:T+1},(_,t)=>
+    '<tr><td>'+t+'</td><td>'+money(rows[0].s[t])+'</td><td>'+money(rows[1].s[t])+'</td><td>'+money(rows[2].s[t])+'</td></tr>').join('');
+
+  drawChart(rows);
+}
+
+/* ---------- chart ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;}
+let CH={};
+function drawChart(rows){
+  const svg=$('#chart'); svg.textContent='';
+  const box=svg.getBoundingClientRect();
+  const W=Math.max(320,box.width||600), H=box.height||300;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const T=S.acc+S.hold;
+  const narrow=W<560;
+  const m={t:narrow?20:14,r:narrow?40:54,b:30,l:narrow?52:52};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const max=Math.max(...rows.map(r=>r.s[T]))||1;
+  const x=t=>m.l+(t/T)*iw, y=v=>m.t+ih-(v/max)*ih;
+
+  // grid + y labels
+  for(let i=0;i<=4;i++){
+    const v=max*i/4, yy=y(v);
+    svg.appendChild(el('line',{x1:m.l,x2:m.l+iw,y1:yy,y2:yy,stroke:'#e2dac6','stroke-width':1}));
+    const tx=el('text',{x:m.l-8,y:yy+4,'text-anchor':'end','font-size':narrow?10:11,fill:'#76839a'});
+    tx.textContent=i?(narrow?(v>=1e6?(v/1e6).toFixed(1)+'ล.':nf.format(Math.round(v/1000))+'พ.'):money(v)):'0';
+    svg.appendChild(tx);
+  }
+  // x labels
+  for(let t=0;t<=T;t+=(T>10?2:1)){
+    const tx=el('text',{x:x(t),y:H-10,'text-anchor':'middle','font-size':11,fill:'#76839a'});
+    tx.textContent='ปี '+t; svg.appendChild(tx);
+  }
+  // stop-adding marker
+  svg.appendChild(el('line',{x1:x(S.acc),x2:x(S.acc),y1:m.t,y2:m.t+ih,stroke:'#12233a','stroke-width':1,'stroke-dasharray':'4 4','opacity':.35}));
+  const lb=el('text',{x:x(S.acc)+6,y:m.t+13,'font-size':11,fill:'#12233a',opacity:.75});
+  lb.textContent='หยุดเติมเงิน'; svg.appendChild(lb);
+
+  rows.forEach(r=>{
+    const d=r.s.map((v,t)=>(t?'L':'M')+x(t).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+    svg.appendChild(el('path',{d,fill:'none',stroke:r.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    svg.appendChild(el('circle',{cx:x(T),cy:y(r.s[T]),r:4.5,fill:r.c,stroke:'#F7F3EA','stroke-width':2}));
+    const t2=el('text',{x:x(T)+8,y:y(r.s[T])+(narrow?-9:4),'text-anchor':narrow?'end':'start','font-size':11.5,fill:'#12233a','font-weight':600});
+    t2.textContent=r.k; svg.appendChild(t2);
+  });
+
+  const cross=el('line',{x1:0,x2:0,y1:m.t,y2:m.t+ih,stroke:'#12233a','stroke-width':1,opacity:0});
+  svg.appendChild(cross);
+  const dots=rows.map(r=>{const c=el('circle',{r:5,fill:r.c,stroke:'#F7F3EA','stroke-width':2,opacity:0});svg.appendChild(c);return c;});
+  CH={svg,x,y,T,m,iw,rows,cross,dots};
+}
+function hover(ev){
+  if(!CH.svg) return;
+  const tip=$('[data-tip]');
+  const r=CH.svg.getBoundingClientRect();
+  const px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+  const sx=(px/r.width)*(CH.iw+CH.m.l+CH.m.r);
+  let t=Math.round(((sx-CH.m.l)/CH.iw)*CH.T);
+  t=Math.max(0,Math.min(CH.T,t));
+  CH.cross.setAttribute('x1',CH.x(t)); CH.cross.setAttribute('x2',CH.x(t));
+  CH.cross.setAttribute('opacity',.3);
+  CH.dots.forEach((d,i)=>{d.setAttribute('cx',CH.x(t));d.setAttribute('cy',CH.y(CH.rows[i].s[t]));d.setAttribute('opacity',1);});
+  tip.innerHTML='<div class="ty">สิ้นปีที่ '+t+'</div>'+CH.rows.map(rr=>'<div class="tr"><span><i class="dot" style="background:'+rr.c+'"></i>'+rr.k+'</span><b>'+money(rr.s[t])+'</b></div>').join('');
+  tip.style.opacity=1;
+  const tw=tip.offsetWidth||160;
+  let left=(CH.x(t)/(CH.iw+CH.m.l+CH.m.r))*r.width+14;
+  if(left+tw>r.width) left=left-tw-28;
+  tip.style.left=Math.max(0,left)+'px';
+  tip.style.top=Math.max(0,(ev.touches?0:20))+'px';
+}
+function unhover(){
+  const tip=$('[data-tip]'); if(tip) tip.style.opacity=0;
+  if(CH.cross){CH.cross.setAttribute('opacity',0);CH.dots.forEach(d=>d.setAttribute('opacity',0));}
+}
+
+/* ---------- wiring ---------- */
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  S.mode=b.dataset.mode;
+  $$('[data-mode]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $$('[data-only]').forEach(f=>f.hidden=f.dataset.only!==S.mode);
+  render();
+}));
+const bind=(id,key,min)=>{const e=$('#'+id); e.addEventListener('input',()=>{const v=parseFloat(e.value); S[key]=isFinite(v)&&v>=min?v:min; render();});};
+bind('lump','lump',0); bind('mo','mo',0); bind('target','target',1000);
+$$('[data-lump]').forEach(b=>b.addEventListener('click',()=>{S.lump=+b.dataset.lump;$('#lump').value=S.lump;render();}));
+$$('[data-mo]').forEach(b=>b.addEventListener('click',()=>{S.mo=+b.dataset.mo;$('#mo').value=S.mo;render();}));
+$$('[data-t]').forEach(b=>b.addEventListener('click',()=>{S.target=+b.dataset.t;$('#target').value=S.target;render();}));
+$$('[data-step]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.k, lim=k==='acc'?[3,20]:[0,15];
+  S[k]=Math.max(lim[0],Math.min(lim[1],S[k]+ +b.dataset.step));
+  $('[data-v="'+k+'"]').textContent=S[k]; render();
+}));
+$('#infl').addEventListener('change',e=>{S.infl=e.target.checked;render();});
+const c=$('#chart');
+c.addEventListener('mousemove',hover); c.addEventListener('mouseleave',unhover);
+c.addEventListener('touchstart',hover,{passive:true}); c.addEventListener('touchmove',hover,{passive:true}); c.addEventListener('touchend',unhover);
+let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>drawChart(LAST),150);});
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);
+  $('#progress').style.width=(p*100)+'%';
+},{passive:true});
+render();
+})();
+</script>
+</body>
+</html>
