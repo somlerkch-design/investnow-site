@@ -225,12 +225,14 @@ function render(){const all=G.flatMap(g=>g.s),hits=all.filter(isHit),miss=all.fi
  $("groups").innerHTML=h;const n=hits.length,N=all.length,pc=Math.round(n/N*100);
  $("stats").innerHTML=statsHTML(all);$("f-all").textContent="ทั้งหมด "+N;ladder(all);chart(all);
  $("pct").textContent=pc+"%";$("pcts").textContent=`ของสัญญาณจุดต่ำสุดถึงเกณฑ์แล้ว (${n} จาก ${N} ตัว)`;
+ let LOWD=null;if(SER&&CYC0&&PAST){const {cnt,tot}=comp(all);let li=-1;for(let i=0;i<SER.T.length;i++)if(SER.T[i]>=CYC0&&(li<0||SER.c[i]<SER.c[li]))li=i;
+  if(li>=0){const d=Math.floor(SER.T[li]/DAY),t=tot.get(d)||0;LOWD={p:SER.c[li],t:SER.T[li],same:t>0&&Math.round((cnt.get(d)||0)/t*100)==PAST.pk}}}
  const st=$("state");let m=`<div class="base"></div>`;
  if(PAST){const inz=pc>=PAST.lo;st.className="state "+(inz?"yes":"no");
   st.textContent=inz?"อยู่ในระดับเดียวกับตอนที่ขาลงรอบก่อนจบแล้ว":"ยังต่ำกว่าระดับที่ขาลงรอบก่อนจบ";
   m+=`<div class="zone" style="left:${PAST.lo}%;right:0"></div><div class="fill" style="width:${pc}%"></div><div class="pk" style="left:calc(${PAST.pk}% - 1px)"></div>
-  <div class="lb" style="left:0"><b>ตอนนี้ ${pc}%</b>ขีดขาว: สูงสุดรอบนี้ ${PAST.pk}%</div><div class="lb z"><b>${PAST.lo}% ถึง ${PAST.hi}%</b>ขาลงรอบก่อนจบตรงนี้</div>`;
-  $("one").textContent=`ขาลง 3 รอบก่อนจบเมื่อสัญญาณถึงเกณฑ์พร้อมกัน ${PAST.lo}% ถึง ${PAST.hi}% รอบนี้เคยขึ้นไปสูงสุด ${PAST.pk}% เมื่อ ${PAST.pkd} แล้วถอยลงมาที่ ${pc}%`}
+  <div class="lb" style="left:0"><b>ตอนนี้ ${pc}%</b>ขีดขาว: ${LOWD&&LOWD.same?"ตอนราคาต่ำสุดของรอบนี้":"มากสุดของรอบนี้"} ${PAST.pk}%</div><div class="lb z"><b>${PAST.lo}% ถึง ${PAST.hi}%</b>ขาลงรอบก่อนจบตรงนี้</div>`;
+  $("one").textContent=`ขาลง 3 รอบก่อนจบเมื่อสัญญาณถึงเกณฑ์พร้อมกัน ${PAST.lo}% ถึง ${PAST.hi}% `+(LOWD&&LOWD.same?`รอบนี้ถึงมากสุด ${PAST.pk}% ในวันที่ราคาปิดต่ำสุดของรอบ (${usd(LOWD.p)} เมื่อ ${ds(LOWD.t)})`:`รอบนี้ถึงมากสุด ${PAST.pk}% เมื่อ ${PAST.pkd}`)+(pc<PAST.pk?` พอราคาเด้งขึ้น สัญญาณลดลงมาที่ ${pc}%`:"")}
  else{st.className="state";st.textContent="";m+=`<div class="fill" style="width:${pc}%"></div>`;$("one").textContent=""}
  $("meter").innerHTML=m;
  $("left").innerHTML=miss.length?miss.map(s=>`<li><a href="#s-${s.k}"><span>${s.th}</span><b>${s.trig?`ราคาต้องลงอีก ${((1-s.trig/PRICE)*100).toFixed(1)}% ไปที่ ${usd(s.trig)}`:`ตอนนี้ ${fmt(s.cur,s)} ต้อง${s.dir=="le"?"ต่ำกว่า":"สูงกว่า"} ${fmt(s.ref,s)}`}</b></a></li>`).join(""):`<li><a><span>ครบทุกตัวแล้ว</span></a></li>`;
