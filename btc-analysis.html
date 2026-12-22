@@ -100,7 +100,7 @@ details p{margin:8px 0 0;font-size:14.5px;color:var(--mut);max-width:62ch}
 .step{display:flex;align-items:center;gap:10px;margin-bottom:10px}.step h2{margin:0}
 .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0A1F3D;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--display)}
 .left ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.left a{display:grid;grid-template-columns:1fr;gap:2px}.left a span{font-weight:600}.left a b{font-weight:500;white-space:normal}
+.left a{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.left a span{font-weight:600}.left a b{font-weight:500;white-space:normal}
 .more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}.more>summary::-webkit-details-marker{display:none}
 .more>summary .st2{font-family:var(--display);font-size:19px;font-weight:600;flex:1}
 .more>summary::after{content:"แตะเพื่อเปิด";font-size:12.5px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
@@ -122,24 +122,23 @@ footer p{max-width:70ch;margin:0 0 10px}footer a{color:var(--gold)}.sig{font-fam
 <p class="big"><b id="pct">78%</b><span id="pcts"></span></p>
 <p class="state" id="state"></p>
 <div class="meter" id="meter" role="img" aria-label="สัดส่วนสัญญาณที่ถึงเกณฑ์ เทียบกับขาลงรอบก่อน"></div>
-<p class="one" id="one"></p>
+<p class="one" id="one" hidden></p>
 <p class="stamp" id="stamp" style="margin-top:12px"></p>
 </div></section>
-<section class="panel"><div class="ph step"><span class="num">1</span><h2>เหลืออะไรอีกก่อนจะครบ</h2></div>
+<section class="panel"><div class="ph step"><span class="num">1</span><h2>เหลืออีก</h2></div>
 <div class="left"><ul id="left"></ul></div>
-<p class="cap">แต่ละสัญญาณมีเกณฑ์ คือระดับที่เคยเกิดตอนจบขาลงรอบก่อน ๆ ถ้าค่าวันนี้ไปถึงระดับนั้น นับว่าถึงเกณฑ์</p></section>
+</section>
 <section class="panel"><div class="ph step"><span class="num">2</span><h2>ราคาที่ต้องจับตา</h2></div><div id="ladder" class="ladder"></div>
-<p class="cap">แต่ละขั้นคือราคา Bitcoin ที่ทำให้สัญญาณนั้นถึงเกณฑ์ คิดจากข้อมูลวันล่าสุดและขยับทุกวัน ราคาเป้าขั้นลึกสุด $32,000 เป็นระดับที่ GoodLuck InvestNow ตั้งไว้เอง ใช้เป็นจุดอ้างอิงของแผนสะสม การตัดสินใจใช้เงินเท่าไรเป็นของผู้อ่านเอง</p></section>
+<p class="cap">ราคาที่ทำให้แต่ละสัญญาณถึงเกณฑ์ คิดจากข้อมูลวันล่าสุด · $32,000 เป็นระดับที่ GoodLuck InvestNow ตั้งเอง</p></section>
 <details class="panel more" id="all"><summary><span class="num">3</span><span class="st2">ดูทั้ง 9 สัญญาณทีละตัว</span></summary>
 <div class="tools" role="group" aria-label="กรองสัญญาณ"><button id="f-all" aria-pressed="true">ทั้งหมด 9</button><button id="f-hit" aria-pressed="false"></button><button id="f-miss" aria-pressed="false"></button></div>
 <main id="groups"></main></details>
 <details class="panel more" id="chartp"><summary><span class="num">4</span><span class="st2">กราฟและสถิติเทียบขาลงรอบก่อน</span></summary>
 <div class="lg" style="margin-top:14px"><span><i class="l1"></i>ราคา Bitcoin</span><span><i class="l2"></i>ต้นทุนเฉลี่ยของทั้งตลาด</span><span><i class="l3"></i>เส้นโซนซื้อ ค่าเฉลี่ย 2 ปี ÷ 1.5</span></div>
-<div id="chart" class="chart"></div><p class="cap">แถบล่างคือสัดส่วนสัญญาณที่ถึงเกณฑ์ในแต่ละวัน เต็มแถบคือครบ 100%</p>
-<div class="stats" id="stats"></div><p class="cap">นับจากสัดส่วนสัญญาณที่ถึงเกณฑ์พร้อมกันในวันเดียว รอบนี้นับจากวันที่ราคาทำจุดสูงสุด</p></details>
+<div id="chart" class="chart"></div><p class="cap">แถบล่าง: สัดส่วนสัญญาณที่ถึงเกณฑ์รายวัน</p>
+<div class="stats" id="stats"></div></details>
 <footer>
-<p>หน้านี้ใช้ 9 สัญญาณที่มีฐานข้อมูลให้ดึงใหม่ได้ทุกครั้งที่เปิดหน้า ข้อมูลบล็อกเชนรายวันจาก Coin Metrics ราคาล่าสุดจาก Binance ราคาเป็นเงินบาทจาก CoinGecko และสัดส่วนเหรียญที่ขาดทุนจาก BGeometrics "รอบนี้" นับจากวันที่ราคาทำจุดสูงสุดตลอดกาล "รอบก่อน" คือขาลงปี 2014 ถึง 2015, 2018 ถึง 2019 และ 2022 ถึง 2023 สัดส่วนเหรียญที่ขาดทุนมีข้อมูลย้อนหลัง 4 ปี รอบก่อนหน้านั้นจึงนับจาก 8 ตัว</p>
-<p>เกณฑ์ทุกตัวมาจากสถิติของรอบที่ผ่านมา รอบใหม่อาจต่างจากเดิม ข้อมูลนี้ใช้เพื่อการศึกษา การตัดสินใจลงทุนเป็นของผู้อ่านเอง</p>
+<p>ข้อมูล: Coin Metrics, Binance, CoinGecko, BGeometrics · เกณฑ์มาจากสถิติของรอบก่อน รอบใหม่อาจต่างจากเดิม · เพื่อการศึกษา การตัดสินใจลงทุนเป็นของผู้อ่านเอง</p>
 <p class="sig">การลงทุนคือการซื้อเวลาให้คนที่คุณรัก</p>
 </footer></div>
 <script>
@@ -174,13 +173,12 @@ const usd=v=>"$"+Math.round(v).toLocaleString("en-US");
 function comp(all){const cnt=new Map(),tot=new Map();
  for(const s of all){if(!s.T||!s.H)continue;for(let i=0;i<s.T.length;i++){if(s.H[i]==null)continue;const d=Math.floor(s.T[i]/DAY);tot.set(d,(tot.get(d)||0)+1);if(s.H[i])cnt.set(d,(cnt.get(d)||0)+1)}}return {cnt,tot}}
 function ladder(all){const M=new Map();for(const s of all.filter(s=>s.trig)){const k=Math.round(s.trig);if(!M.has(k))M.set(k,{p:s.trig,hit:isHit(s),ns:[],es:[]});const g=M.get(k);g.ns.push(s.th);g.es.push(s.en)}
- const L=[...M.values()].map(g=>g.ns.length>1?{n:"ราคาเท่ากับต้นทุนเฉลี่ยของตลาด",p:g.p,hit:g.hit,x:`ใช้ร่วมกัน ${g.ns.length} สัญญาณ: ${g.es.join(", ")}`}:{n:g.ns[0],p:g.p,hit:g.hit});if(!L.length){$("ladder").innerHTML='<div class="lr"><span>กำลังโหลดข้อมูล</span></div>';return}
+ const L=[...M.values()].map(g=>g.ns.length>1?{n:"ต้นทุนเฉลี่ยของตลาด",p:g.p,hit:g.hit,x:`ใช้ร่วมกัน ${g.ns.length} สัญญาณ: ${g.es.join(", ")}`}:{n:g.ns[0],p:g.p,hit:g.hit});if(!L.length){$("ladder").innerHTML='<div class="lr"><span>กำลังโหลดข้อมูล</span></div>';return}
  L.push({now:1,p:PRICE});L.push({deep:1,p:32000});L.sort((a,b)=>b.p-a.p);
  const rpN=SER?SER.rp[SER.rp.length-1]:null,low=SER&&SER.lows?SER.lows:null;
- const deepTxt=()=>{let t="ระดับที่คนในตลาดเรียกกันว่า ขายบ้านขายรถซื้อ";if(rpN){const m=32000/rpN;t+=` ที่ราคานี้ Bitcoin จะถูกกว่าต้นทุนเฉลี่ยของตลาด ${Math.round((1-m)*100)}%`;
-  if(low)t+=" จุดต่ำสุดรอบก่อนถูกกว่าต้นทุนเฉลี่ย: "+low.map(([y,v])=>y+" "+Math.round((1-v)*100)+"%").join(" · ")}return t+(PRICE>32000?` · ต้องลงอีก ${((1-32000/PRICE)*100).toFixed(1)}% จากราคาตอนนี้`:" · ราคาอยู่ต่ำกว่าระดับนี้แล้ว")};
+ const deepTxt=()=>{let t="ขายบ้านขายรถซื้อ";if(rpN)t+=` · ถูกกว่าต้นทุนเฉลี่ย ${Math.round((1-32000/rpN)*100)}%`;return t+(PRICE>32000?` · ลงอีก ${((1-32000/PRICE)*100).toFixed(1)}%`:" · ผ่านแล้ว")};
  $("ladder").innerHTML=L.map(r=>r.deep?`<div class="lr deep"><span>ราคาเป้าขั้นลึกสุด</span><b>${usd(r.p)}</b><small>${deepTxt()}</small></div>`:r.now?`<div class="lr now"><span>ราคาตอนนี้</span><b>${usd(r.p)}</b></div>`:
-  `<div class="lr ${r.hit?"hit":""}"><span>${r.n}</span><b>${usd(r.p)}</b><small>${r.hit?"✓ ราคาอยู่ต่ำกว่าระดับนี้แล้ว":"ต้องลงอีก "+((1-r.p/PRICE)*100).toFixed(1)+"% จากราคาตอนนี้"}${r.x?" · "+r.x:""}</small></div>`).join("")}
+  `<div class="lr ${r.hit?"hit":""}"><span>${r.n}</span><b>${usd(r.p)}</b><small>${r.hit?"✓ ผ่านแล้ว":"ลงอีก "+((1-r.p/PRICE)*100).toFixed(1)+"%"}</small></div>`).join("")}
 function chart(all){if(!SER||!CYC0){$("chart").innerHTML='<p class="cap">กำลังโหลดข้อมูล</p>';return}
  const {T,c,rp,bz}=SER,i0=T.findIndex(t=>t>=CYC0),n=T.length-i0,W=640,H=470,L=6,R=92,top=14,ph=300,s0=350,sh=90,X=i=>L+(i/(n-1))*(W-L-R);
  let lo=Infinity,hi=0;for(let i=i0;i<T.length;i++)for(const v of [c[i],rp[i],bz[i]])if(v){lo=Math.min(lo,v);hi=Math.max(hi,v)}lo*=.94;hi*=1.04;
@@ -224,21 +222,21 @@ function render(){const all=G.flatMap(g=>g.s),hits=all.filter(isHit),miss=all.fi
   h+="</div></section>"}
  $("groups").innerHTML=h;const n=hits.length,N=all.length,pc=Math.round(n/N*100);
  $("stats").innerHTML=statsHTML(all);$("f-all").textContent="ทั้งหมด "+N;ladder(all);chart(all);
- $("pct").textContent=pc+"%";$("pcts").textContent=`ของสัญญาณจุดต่ำสุดถึงเกณฑ์แล้ว (${n} จาก ${N} ตัว)`;
+ $("pct").textContent=pc+"%";$("pcts").textContent=`${n} จาก ${N} สัญญาณถึงเกณฑ์`;
  let LOWD=null;if(SER&&CYC0&&PAST){const {cnt,tot}=comp(all);let li=-1;for(let i=0;i<SER.T.length;i++)if(SER.T[i]>=CYC0&&(li<0||SER.c[i]<SER.c[li]))li=i;
   if(li>=0){const d=Math.floor(SER.T[li]/DAY),t=tot.get(d)||0;LOWD={p:SER.c[li],t:SER.T[li],same:t>0&&Math.round((cnt.get(d)||0)/t*100)==PAST.pk}}}
  const st=$("state");let m=`<div class="base"></div>`;
  if(PAST){const inz=pc>=PAST.lo;st.className="state "+(inz?"yes":"no");
-  st.textContent=inz?"อยู่ในระดับเดียวกับตอนที่ขาลงรอบก่อนจบแล้ว":"ยังต่ำกว่าระดับที่ขาลงรอบก่อนจบ";
+  st.textContent=inz?"ถึงระดับที่ขาลงรอบก่อนจบแล้ว":"ยังไม่ถึงระดับที่ขาลงรอบก่อนจบ";
   m+=`<div class="zone" style="left:${PAST.lo}%;right:0"></div><div class="fill" style="width:${pc}%"></div><div class="pk" style="left:calc(${PAST.pk}% - 1px)"></div>
-  <div class="lb" style="left:0"><b>ตอนนี้ ${pc}%</b>ขีดขาว: ${LOWD&&LOWD.same?"ตอนราคาต่ำสุดของรอบนี้":"มากสุดของรอบนี้"} ${PAST.pk}%</div><div class="lb z"><b>${PAST.lo}% ถึง ${PAST.hi}%</b>ขาลงรอบก่อนจบตรงนี้</div>`;
-  $("one").textContent=`ขาลง 3 รอบก่อนจบเมื่อสัญญาณถึงเกณฑ์พร้อมกัน ${PAST.lo}% ถึง ${PAST.hi}% `+(LOWD&&LOWD.same?`รอบนี้ถึงมากสุด ${PAST.pk}% ในวันที่ราคาปิดต่ำสุดของรอบ (${usd(LOWD.p)} เมื่อ ${ds(LOWD.t)})`:`รอบนี้ถึงมากสุด ${PAST.pk}% เมื่อ ${PAST.pkd}`)+(pc<PAST.pk?` พอราคาเด้งขึ้น สัญญาณลดลงมาที่ ${pc}%`:"")}
+  <div class="lb" style="left:0"><b>ตอนนี้ ${pc}%</b>ขีดขาว ${PAST.pk}%: ${LOWD&&LOWD.same?"วันราคาต่ำสุดรอบนี้":"มากสุดรอบนี้"}</div><div class="lb z"><b>${PAST.lo}% ถึง ${PAST.hi}%</b>รอบก่อนจบตรงนี้</div>`;
+  $("one").textContent=""}
  else{st.className="state";st.textContent="";m+=`<div class="fill" style="width:${pc}%"></div>`;$("one").textContent=""}
  $("meter").innerHTML=m;
- $("left").innerHTML=miss.length?miss.map(s=>`<li><a href="#s-${s.k}"><span>${s.th}</span><b>${s.trig?`ราคาต้องลงอีก ${((1-s.trig/PRICE)*100).toFixed(1)}% ไปที่ ${usd(s.trig)}`:`ตอนนี้ ${fmt(s.cur,s)} ต้อง${s.dir=="le"?"ต่ำกว่า":"สูงกว่า"} ${fmt(s.ref,s)}`}</b></a></li>`).join(""):`<li><a><span>ครบทุกตัวแล้ว</span></a></li>`;
+ $("left").innerHTML=miss.length?miss.map(s=>`<li><a href="#s-${s.k}"><span>${s.th}</span><b>${s.trig?`ราคาลงอีก ${((1-s.trig/PRICE)*100).toFixed(1)}% · ${usd(s.trig)}`:`${fmt(s.cur,s)} → ${fmt(s.ref,s)}`}</b></a></li>`).join(""):`<li><a><span>ครบทุกตัวแล้ว</span></a></li>`;
  $("f-hit").textContent="ถึงเกณฑ์แล้ว "+n;$("f-miss").textContent="ยังไม่ถึง "+miss.length;
  $("px").innerHTML=usd(PRICE)+(THB?` <span class="pxl" style="display:inline">฿${Math.round(THB).toLocaleString("en-US")}</span>`:"");
- $("stamp").textContent=LIVE?`ข้อมูล ณ ${LIVE} · ข้อมูลบล็อกเชนปิดวันล่าสุด`:`ข้อมูล ณ ${SNAP}`}
+ $("stamp").textContent=LIVE?`ข้อมูล ณ ${LIVE}`:`ข้อมูล ณ ${SNAP}`}
 for(const f of ["all","hit","miss"])$("f-"+f).onclick=()=>{FILTER=f;for(const x of ["all","hit","miss"])$("f-"+x).setAttribute("aria-pressed",x==f);render()};
 $("left").addEventListener("click",()=>{$("all").open=true;if(FILTER=="hit"){$("f-all").click()}});
 
