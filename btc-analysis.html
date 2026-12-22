@@ -63,6 +63,7 @@ h1{font-family:var(--display);font-size:clamp(26px,6.4vw,40px);line-height:1.22;
 .sx{margin:8px 0 0;font-size:15px;color:#DDE3EE}
 details{margin-top:6px}summary{cursor:pointer;font-size:13.5px;color:var(--gold);font-weight:500;width:max-content;border-radius:4px}
 details p{margin:8px 0 0;font-size:14.5px;color:var(--mut);max-width:62ch}
+.one{margin:8px 0 0;font-size:15.5px;color:#DDE3EE}
 .stats{display:grid;gap:6px;margin-top:12px}
 .srow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .srow span{color:var(--mut)}.srow b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.srow small{display:block;font-weight:400;color:var(--mut);font-size:12px;text-align:right}
@@ -90,15 +91,16 @@ footer p{max-width:70ch;margin:0 0 10px}footer a{color:var(--gold)}.sig{font-fam
 <nav class="snav" aria-label="เมนู"><a href="/">← หน้าหลัก</a><a href="/analysis">วิเคราะห์ตลาด</a><a href="https://investnow-btc-onchain.base44.app" target="_blank" rel="noopener">RSI Strategy · BTC Loan Planner · CVD ↗</a></nav>
 <section class="hero"><div>
 <h1><span class="nb">Bitcoin ถึงจุดต่ำสุด</span> <span class="nb">ของรอบหรือยัง</span></h1>
-<p class="sub">เช็ก 9 สัญญาณที่เคยขึ้นพร้อมกันตอนจบขาลงรอบก่อน ๆ ยิ่งขึ้นหลายตัว โซนสะสมของรอบยิ่งชัด</p></div>
+<p class="sub">แต่ละสัญญาณมีเกณฑ์ คือระดับที่เคยเกิดตอนจบขาลงรอบก่อน ๆ ถ้าค่าวันนี้ไปถึงระดับนั้น นับว่าถึงเกณฑ์ ยิ่งถึงพร้อมกันหลายตัว โซนสะสมของรอบยิ่งชัด</p></div>
 <div class="answer"><div class="gauge"><svg viewBox="0 0 240 132" id="gauge" role="img" aria-label="จำนวนสัญญาณที่ถึงเกณฑ์"></svg><div class="n"><b id="nhit">9</b><i id="ntot">/ 9</i></div></div>
-<div><p class="verdict" id="verdict"></p><div class="stats" id="stats"></div><div class="left"><h2 id="lefth"></h2><ul id="left"></ul></div><p class="stamp" id="stamp" style="margin-top:14px"></p></div></div>
+<div><p class="verdict" id="verdict"></p><p class="one" id="one"></p><div class="left"><h2 id="lefth"></h2><ul id="left"></ul></div><p class="stamp" id="stamp" style="margin-top:14px"></p></div></div>
 </section>
 <section class="panel" id="chartp"><div class="ph"><h2>ราคาเทียบต้นทุนเฉลี่ยของตลาด ตั้งแต่จุดสูงสุดของรอบ</h2>
 <div class="lg"><span><i class="l1"></i>ราคา Bitcoin</span><span><i class="l2"></i>ต้นทุนเฉลี่ยของทั้งตลาด</span><span><i class="l3"></i>เส้นโซนซื้อ ค่าเฉลี่ย 2 ปี ÷ 1.5</span></div></div>
 <div id="chart" class="chart"></div><p class="cap">แถบล่างคือสัดส่วนสัญญาณที่ถึงเกณฑ์ในแต่ละวัน เต็มแถบคือครบ 100%</p></section>
 <section class="panel"><div class="ph"><h2>ราคา Bitcoin ที่ทำให้แต่ละสัญญาณถึงเกณฑ์</h2></div><div id="ladder" class="ladder"></div>
 <p class="cap">คิดจากข้อมูลวันล่าสุด ตัวเลขขยับทุกวันตามค่าเฉลี่ยและต้นทุนของตลาด สัญญาณที่แปลงเป็นราคาตรง ๆ ไม่ได้จะไม่อยู่ในรายการนี้ ราคาเป้าขั้นลึกสุด $32,000 เป็นระดับที่ GoodLuck InvestNow ตั้งไว้เอง ใช้เป็นจุดอ้างอิงของแผนสะสม การตัดสินใจใช้เงินเท่าไรเป็นของผู้อ่านเอง</p></section>
+<section class="panel"><div class="ph"><h2>เทียบกับขาลงรอบก่อน</h2></div><div class="stats" id="stats" style="margin-top:0"></div><p class="cap">นับจากสัดส่วนสัญญาณที่ถึงเกณฑ์พร้อมกันในวันเดียว รอบนี้นับจากวันที่ราคาทำจุดสูงสุด</p></section>
 <div class="tools" role="group" aria-label="กรองสัญญาณ"><button id="f-all" aria-pressed="true">ทั้งหมด 9</button><button id="f-hit" aria-pressed="false"></button><button id="f-miss" aria-pressed="false"></button></div>
 <main id="groups"></main>
 <footer>
@@ -111,18 +113,18 @@ const SNAP="22 ธ.ค. 2569";let PRICE=45264,FILTER="all",LIVE="";
 // dir le = ถึงเกณฑ์เมื่อค่า ≤ เกณฑ์, ge = เมื่อค่า ≥ เกณฑ์ ; sp = ระยะที่เท่ากับสุดปลายแถบ
 const G=[
 {t:"ต้นทุนของคนที่ถือ Bitcoin",s:[
- {k:"mvrv",th:"ราคาเทียบต้นทุนเฉลี่ยของทั้งตลาด",en:"MVRV Ratio",sx:"ต่ำกว่า 1 คือคนถือโดยเฉลี่ยกำลังขาดทุน",x:"เอามูลค่าตลาดของ Bitcoin หารด้วยต้นทุนรวมที่ทุกคนซื้อมา ซึ่งรู้ได้จากข้อมูลบนบล็อกเชน ค่าต่ำกว่า 1 เกิดเฉพาะช่วงท้ายของขาลง",cur:0.909,ref:1,dir:"le",f:3,sp:.5},
- {k:"z",th:"ราคาห่างจากต้นทุนเฉลี่ยผิดปกติแค่ไหน",en:"MVRV Z-Score",sx:"ติดลบคือราคาอยู่ใต้ต้นทุนเฉลี่ยของตลาด",x:"ตัวเดียวกับ MVRV แต่ปรับด้วยความผันผวนของตลาด เพื่อดูว่าราคาห่างจากต้นทุนเฉลี่ยมากผิดปกติหรือยัง",cur:-0.147,ref:0,dir:"le",f:3,sp:1},
- {k:"nupl",th:"กำไรขาดทุนสุทธิที่ยังไม่ได้ขาย",en:"NUPL",sx:"ติดลบคือทั้งตลาดขาดทุนสุทธิ",x:"รวมกำไรและขาดทุนบนกระดาษของทุกคนที่ถืออยู่ คิดเป็นเปอร์เซ็นต์ของมูลค่าตลาด ในอดีตค่าติดลบเป็นช่วงที่คนยอมแพ้และขายออกมา",cur:-10,ref:0,dir:"le",f:1,u:"%",sp:25},
- {k:"sil",th:"สัดส่วนเหรียญที่กำลังขาดทุน",en:"Supply in Loss",sx:"เกินครึ่งคือเหรียญส่วนใหญ่ซื้อมาแพงกว่าราคาตอนนี้",x:"นับว่าเหรียญกี่เปอร์เซ็นต์ของทั้งหมดถูกซื้อมาแพงกว่าราคาตอนนี้ เมื่อเกินครึ่งหนึ่ง แรงขายจากคนที่ทนไม่ไหวมักออกมาเกือบหมดแล้ว",cur:56.1,ref:50,dir:"ge",f:1,u:"%",sp:25}]},
+ {k:"mvrv",th:"ราคาเทียบต้นทุนเฉลี่ยของตลาด",en:"MVRV Ratio",sx:"ต่ำกว่า 1 คือคนถือโดยเฉลี่ยกำลังขาดทุน",x:"เอามูลค่าตลาดของ Bitcoin หารด้วยต้นทุนรวมที่ทุกคนซื้อมา ซึ่งรู้ได้จากข้อมูลบนบล็อกเชน ค่าต่ำกว่า 1 เกิดเฉพาะช่วงท้ายของขาลง",cur:0.909,ref:1,dir:"le",f:3,sp:.5},
+ {k:"z",th:"ระยะห่างจากต้นทุนเฉลี่ย",en:"MVRV Z-Score",sx:"ติดลบคือราคาอยู่ใต้ต้นทุนเฉลี่ยของตลาด",x:"ตัวเดียวกับ MVRV แต่ปรับด้วยความผันผวนของตลาด เพื่อดูว่าราคาห่างจากต้นทุนเฉลี่ยมากผิดปกติหรือยัง",cur:-0.147,ref:0,dir:"le",f:3,sp:1},
+ {k:"nupl",th:"กำไรขาดทุนรวมของตลาด",en:"NUPL",sx:"ติดลบคือทั้งตลาดขาดทุนสุทธิ",x:"รวมกำไรและขาดทุนบนกระดาษของทุกคนที่ถืออยู่ คิดเป็นเปอร์เซ็นต์ของมูลค่าตลาด ในอดีตค่าติดลบเป็นช่วงที่คนยอมแพ้และขายออกมา",cur:-10,ref:0,dir:"le",f:1,u:"%",sp:25},
+ {k:"sil",th:"เหรียญที่กำลังขาดทุน",en:"Supply in Loss",sx:"เกินครึ่งคือเหรียญส่วนใหญ่ซื้อมาแพงกว่าราคาตอนนี้",x:"นับว่าเหรียญกี่เปอร์เซ็นต์ของทั้งหมดถูกซื้อมาแพงกว่าราคาตอนนี้ เมื่อเกินครึ่งหนึ่ง แรงขายจากคนที่ทนไม่ไหวมักออกมาเกือบหมดแล้ว",cur:56.1,ref:50,dir:"ge",f:1,u:"%",sp:25}]},
 {t:"ต้นทุนของนักขุด",s:[
- {k:"puell",th:"รายได้นักขุดเทียบค่าเฉลี่ย 1 ปี",en:"Puell Multiple",sx:"ต่ำกว่า 0.5 คือรายได้นักขุดหายไปเกินครึ่ง",x:"เอามูลค่า Bitcoin ที่นักขุดได้รับวันนี้หารด้วยค่าเฉลี่ย 365 วัน ระดับ 0.5 คือช่วงที่นักขุดถูกบีบหนักที่สุดของรอบ",cur:0.625,ref:0.5,dir:"le",f:3,sp:.5}]},
+ {k:"puell",th:"รายได้นักขุด",en:"Puell Multiple",sx:"ต่ำกว่า 0.5 คือรายได้นักขุดหายไปเกินครึ่ง",x:"เอามูลค่า Bitcoin ที่นักขุดได้รับวันนี้หารด้วยค่าเฉลี่ย 365 วัน ระดับ 0.5 คือช่วงที่นักขุดถูกบีบหนักที่สุดของรอบ",cur:0.625,ref:0.5,dir:"le",f:3,sp:.5}]},
 {t:"ราคาเทียบค่าเฉลี่ยระยะยาว",s:[
  {k:"mayer",id:1,th:"ราคาเทียบค่าเฉลี่ย 200 วัน",en:"Mayer Multiple",sx:"ต่ำกว่า 0.8 คือถูกกว่าค่าเฉลี่ยเกิน 20%",x:"เอาราคาหารด้วยราคาเฉลี่ย 200 วันล่าสุด ระดับต่ำกว่า 0.8 เกิดไม่บ่อยในประวัติของ Bitcoin",cur:0.658,ref:0.8,dir:"le",f:3,sp:.4},
- {k:"ma2",id:1,th:"โซนซื้อจากค่าเฉลี่ย 2 ปี",en:"2Y MA ÷ 1.5",sx:"ราคาอยู่ใต้เส้นนี้คือเข้าโซนสะสมของรอบ",x:"เอาราคาเฉลี่ย 2 ปีมาหาร 1.5 ได้เป็นเส้นโซนซื้อ ตัวเลขด้านขวาคือราคา Bitcoin ตอนนี้ เทียบกับเส้นนี้",cur:45264,ref:58106,dir:"le",f:0,u:"$",sp:29000},
+ {k:"ma2",id:1,th:"โซนซื้อค่าเฉลี่ย 2 ปี",en:"2Y MA ÷ 1.5",sx:"ราคาอยู่ใต้เส้นนี้คือเข้าโซนสะสมของรอบ",x:"เอาราคาเฉลี่ย 2 ปีมาหาร 1.5 ได้เป็นเส้นโซนซื้อ ตัวเลขด้านขวาคือราคา Bitcoin ตอนนี้ เทียบกับเส้นนี้",cur:45264,ref:58106,dir:"le",f:0,u:"$",sp:29000},
  {k:"ma4",id:1,th:"ราคาเทียบค่าเฉลี่ย 4 ปี",en:"4Y MA Multiple",sx:"ต่ำกว่า 1 คือถูกกว่าค่าเฉลี่ยของทั้งรอบ",x:"เอาราคาหารด้วยราคาเฉลี่ย 4 ปี ซึ่งยาวเท่ากับ 1 รอบของ Bitcoin",cur:0.678,ref:1,dir:"le",f:3,sp:.5}]},
 {t:"แรงขาย",s:[
- {k:"rsi",id:1,th:"แรงซื้อแรงขาย 22 วัน",en:"RSI (22-day)",sx:"ต่ำกว่า 30 คือขายกันหนักเกินปกติ",x:"ตัวเลข 0 ถึง 100 ที่วัดว่า 22 วันที่ผ่านมาฝั่งขายหรือฝั่งซื้อแรงกว่า",cur:32.85,ref:30,dir:"le",f:2,sp:20}]}];
+ {k:"rsi",id:1,th:"แรงขาย 22 วัน",en:"RSI (22-day)",sx:"ต่ำกว่า 30 คือขายกันหนักเกินปกติ",x:"ตัวเลข 0 ถึง 100 ที่วัดว่า 22 วันที่ผ่านมาฝั่งขายหรือฝั่งซื้อแรงกว่า",cur:32.85,ref:30,dir:"le",f:2,sp:20}]}];
 const $=i=>document.getElementById(i);
 const fmt=(v,s)=>{const n=v.toLocaleString("en-US",{minimumFractionDigits:s.f,maximumFractionDigits:s.f});return s.u=="$"?"$"+n:s.u=="%"?n+"%":n};
 const isHit=s=>s.dir=="le"?s.cur<=s.ref:s.cur>=s.ref;
@@ -133,17 +135,18 @@ function hl(s){const ok=isHit(s);let a,b="";
   if(s.past&&s.past.length)b=`<div class="hrow"><span>รอบก่อน</span><b>${s.past.map(([y,h])=>`<i class="${h?"y":"n"}">${y} ${h?"✓":"✕"}</i>`).join("")}</b></div>`}
  else a=ok?"ถึงเกณฑ์อยู่ตอนนี้":"ไม่มีข้อมูลย้อนหลัง";
  return `<div class="hist"><div class="hrow"><span>รอบนี้</span><b>${a}</b></div>${b}</div>`}
-let CYC0=null,SER=null,THB=null;
+let CYC0=null,SER=null,THB=null,ONE="";
 const usd=v=>"$"+Math.round(v).toLocaleString("en-US");
 function comp(all){const cnt=new Map(),tot=new Map();
  for(const s of all){if(!s.T||!s.H)continue;for(let i=0;i<s.T.length;i++){if(s.H[i]==null)continue;const d=Math.floor(s.T[i]/DAY);tot.set(d,(tot.get(d)||0)+1);if(s.H[i])cnt.set(d,(cnt.get(d)||0)+1)}}return {cnt,tot}}
-function ladder(all){const L=all.filter(s=>s.trig).map(s=>({n:s.th,p:s.trig,hit:isHit(s)}));if(!L.length){$("ladder").innerHTML='<div class="lr"><span>กำลังโหลดข้อมูล</span></div>';return}
+function ladder(all){const M=new Map();for(const s of all.filter(s=>s.trig)){const k=Math.round(s.trig);if(!M.has(k))M.set(k,{p:s.trig,hit:isHit(s),ns:[],es:[]});const g=M.get(k);g.ns.push(s.th);g.es.push(s.en)}
+ const L=[...M.values()].map(g=>g.ns.length>1?{n:"ราคาเท่ากับต้นทุนเฉลี่ยของตลาด",p:g.p,hit:g.hit,x:`ใช้ร่วมกัน ${g.ns.length} สัญญาณ: ${g.es.join(", ")}`}:{n:g.ns[0],p:g.p,hit:g.hit});if(!L.length){$("ladder").innerHTML='<div class="lr"><span>กำลังโหลดข้อมูล</span></div>';return}
  L.push({now:1,p:PRICE});L.push({deep:1,p:32000});L.sort((a,b)=>b.p-a.p);
  const rpN=SER?SER.rp[SER.rp.length-1]:null,low=SER&&SER.lows?SER.lows:null;
- const deepTxt=()=>{let t="ระดับที่คนในตลาดเรียกกันว่า ขายบ้านขายรถซื้อ";if(rpN){const m=32000/rpN;t+=` ที่ราคานี้ Bitcoin จะถูกกว่าต้นทุนเฉลี่ยของทั้งตลาด ${Math.round((1-m)*100)}% (MVRV ${m.toFixed(2)})`;
-  if(low)t+=" เทียบจุดต่ำสุดรอบก่อน: "+low.map(([y,v])=>y+" MVRV "+v.toFixed(2)).join(" · ")}return t+(PRICE>32000?` · ต้องลงอีก ${((1-32000/PRICE)*100).toFixed(1)}% จากราคาตอนนี้`:" · ราคาอยู่ต่ำกว่าระดับนี้แล้ว")};
+ const deepTxt=()=>{let t="ระดับที่คนในตลาดเรียกกันว่า ขายบ้านขายรถซื้อ";if(rpN){const m=32000/rpN;t+=` ที่ราคานี้ Bitcoin จะถูกกว่าต้นทุนเฉลี่ยของตลาด ${Math.round((1-m)*100)}%`;
+  if(low)t+=" จุดต่ำสุดรอบก่อนถูกกว่าต้นทุนเฉลี่ย: "+low.map(([y,v])=>y+" "+Math.round((1-v)*100)+"%").join(" · ")}return t+(PRICE>32000?` · ต้องลงอีก ${((1-32000/PRICE)*100).toFixed(1)}% จากราคาตอนนี้`:" · ราคาอยู่ต่ำกว่าระดับนี้แล้ว")};
  $("ladder").innerHTML=L.map(r=>r.deep?`<div class="lr deep"><span>ราคาเป้าขั้นลึกสุด</span><b>${usd(r.p)}</b><small>${deepTxt()}</small></div>`:r.now?`<div class="lr now"><span>ราคาตอนนี้</span><b>${usd(r.p)}</b></div>`:
-  `<div class="lr ${r.hit?"hit":""}"><span>${r.n}</span><b>${usd(r.p)}</b><small>${r.hit?"✓ ราคาอยู่ต่ำกว่าระดับนี้แล้ว":"ต้องลงอีก "+((1-r.p/PRICE)*100).toFixed(1)+"% จากราคาตอนนี้"}</small></div>`).join("")}
+  `<div class="lr ${r.hit?"hit":""}"><span>${r.n}</span><b>${usd(r.p)}</b><small>${r.hit?"✓ ราคาอยู่ต่ำกว่าระดับนี้แล้ว":"ต้องลงอีก "+((1-r.p/PRICE)*100).toFixed(1)+"% จากราคาตอนนี้"}${r.x?" · "+r.x:""}</small></div>`).join("")}
 function chart(all){if(!SER||!CYC0){$("chart").innerHTML='<p class="cap">กำลังโหลดข้อมูล</p>';return}
  const {T,c,rp,bz}=SER,i0=T.findIndex(t=>t>=CYC0),n=T.length-i0,W=640,H=470,L=6,R=92,top=14,ph=300,s0=350,sh=90,X=i=>L+(i/(n-1))*(W-L-R);
  let lo=Infinity,hi=0;for(let i=i0;i<T.length;i++)for(const v of [c[i],rp[i],bz[i]])if(v){lo=Math.min(lo,v);hi=Math.max(hi,v)}lo*=.94;hi*=1.04;
@@ -165,6 +168,8 @@ function statsHTML(all){const N=all.length,pc=(a,b)=>Math.round(a/b*100)+"%";
  const {cnt,tot}=comp(live);
  const best=(A,B)=>{let m=-1,md=null,mt=0;for(const [d,t] of tot){const ms=d*DAY;if(ms<A||ms>B)continue;const c=cnt.get(d)||0;if(c/t>m){m=c/t;md=ms;mt=t;var mc=c}}return m<0?null:{c:mc,t:mt,d:md}};
  const cur=best(CYC0,Infinity),ever=all.filter(everHit).length;
+ {const ps=WIN.map(([y,a,b])=>best(Date.parse(a),Date.parse(b))).filter(Boolean).map(r=>Math.round(r.c/r.t*100)),lo=Math.min(...ps),hi=Math.max(...ps);
+  ONE=`ขาลงรอบนี้เคยถึงพร้อมกันสูงสุด ${cur.c} จาก ${cur.t} ตัว (${pc(cur.c,cur.t)}) ขาลงรอบก่อน ๆ ไปถึง ${lo==hi?hi+"%":lo+"% ถึง "+hi+"%"}`}
  let h=`<div class="srow"><span>สูงสุดที่เคยถึงพร้อมกันในขาลงรอบนี้</span><b>${cur.c} จาก ${cur.t} ตัว · ${pc(cur.c,cur.t)}<small>${ds(cur.d)}</small></b></div>`;
  h+=`<div class="srow"><span>เคยถึงเกณฑ์อย่างน้อย 1 วันในรอบนี้</span><b>${ever} จาก ${N} ตัว · ${pc(ever,N)}</b></div>`;
  for(const [y,a,b] of WIN){const r=best(Date.parse(a),Date.parse(b));if(r)h+=`<div class="srow"><span>สูงสุดพร้อมกัน ขาลงรอบ ${y}</span><b>${r.c} จาก ${r.t} ตัว · ${pc(r.c,r.t)}</b></div>`}
@@ -185,7 +190,7 @@ function render(){const all=G.flatMap(g=>g.s),hits=all.filter(isHit),miss=all.fi
   h+="</div></section>"}
  $("groups").innerHTML=h;const n=hits.length,N=all.length;gauge(n,N);$("nhit").textContent=n;
  $("verdict").textContent=`ตอนนี้ถึงเกณฑ์ ${n} จาก ${N} ตัว คิดเป็น ${Math.round(n/N*100)}%`;
- $("stats").innerHTML=statsHTML(all);ladder(all);chart(all);$("f-all").textContent="ทั้งหมด "+N;$("lefth").textContent=miss.length?`เหลืออีก ${miss.length} ตัว แตะเพื่อดู`:"";
+ $("stats").innerHTML=statsHTML(all);$("one").textContent=ONE;ladder(all);chart(all);$("f-all").textContent="ทั้งหมด "+N;$("lefth").textContent=miss.length?`เหลืออีก ${miss.length} ตัว แตะเพื่อดู`:"";
  $("left").innerHTML=miss.map(s=>`<li><a href="#s-${s.k}"><span>${s.th}</span><b>${fmt(s.cur,s)} → ${fmt(s.ref,s)}</b></a></li>`).join("");
  $("f-hit").textContent="ถึงเกณฑ์แล้ว "+n;$("f-miss").textContent="ยังไม่ถึง "+miss.length;
  $("px").innerHTML=usd(PRICE)+(THB?` <span class="pxl" style="display:inline">฿${Math.round(THB).toLocaleString("en-US")}</span>`:"");
