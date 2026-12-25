@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>สมฤกษ์ (Luck) — GoodLuck InvestNow</title>
-<meta name="description" content="สมฤกษ์ (Luck) — นักลงทุนคริปโตตั้งแต่ปี 2016 นักเขียน และผู้ก่อตั้ง GoodLuck InvestNow สร้างนักลงทุนมาแล้วกว่า 18,000 คน">
-<meta property="og:title" content="สมฤกษ์ (Luck) — GoodLuck InvestNow">
+<title>สมฤกษ์ (Luck) | GoodLuck InvestNow</title>
+<meta name="description" content="สมฤกษ์ (Luck) นักลงทุนคริปโตตั้งแต่ปี 2016 นักเขียน และผู้ก่อตั้ง GoodLuck InvestNow สร้างนักลงทุนมาแล้วกว่า 18,000 คน">
+<meta property="og:title" content="สมฤกษ์ (Luck) | GoodLuck InvestNow">
 <meta property="og:description" content="นักลงทุนคริปโตตั้งแต่ปี 2016 นักเขียน และผู้ก่อตั้ง GoodLuck InvestNow · อิสรภาพทางการเงินเป็นสิทธิ์ของทุกคน">
 <meta property="og:image" content="https://investnow.co.th/luck-portrait.jpg">
 <meta property="og:url" content="https://investnow.co.th/">
@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+Thai:wght@700;900&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#001F3D; --navy-2:#00294f; --navy-3:#0a3560;
@@ -334,6 +334,108 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
   .bookone .meta{justify-content:center}
   .bookone .cta1{justify-content:center}
 }
+
+/* ===== HOME 2027: hero, two tracks, e-book ===== */
+.display{font-family:'Playfair Display','Noto Serif Thai','Noto Sans Thai',serif}
+.btn-lg{padding:16px 34px;font-size:16.5px}
+.btn-navy{background:var(--navy);color:var(--gold-soft);border:none}
+.btn-navy:hover{background:var(--navy-3);transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--btc);outline-offset:3px}
+
+/* hero */
+.hero2{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#00172e;padding-top:110px;isolation:isolate}
+.hero2-photo{position:absolute;top:0;right:0;bottom:0;width:52%;z-index:0;overflow:hidden}
+.hero2-photo img{width:100%;height:100%;object-fit:cover;object-position:22% 14%;display:block;filter:saturate(.86) contrast(1.05) brightness(1.08);transform:scale(1.08);animation:heroZoom 16s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.2)}to{transform:scale(1.06)}}
+.hero2-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#00172e 0%,rgba(0,23,46,.6) 16%,rgba(0,23,46,0) 48%,rgba(0,23,46,.18) 100%),linear-gradient(180deg,rgba(0,23,46,.5) 0%,rgba(0,23,46,0) 20%,rgba(0,23,46,0) 60%,#00172e 98%)}
+#wave{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero2-in{position:relative;z-index:2;width:100%}
+.hero2 h1{font-size:clamp(44px,6.5vw,98px);line-height:1.3;font-weight:900;text-shadow:0 6px 44px rgba(0,12,26,.7)}
+.hero2 h1 .ln{display:block;overflow:hidden;padding-top:.18em;margin-top:-.18em}
+.hero2 h1 .ln>span{display:inline-block;animation:lineUp 1s cubic-bezier(.16,.8,.2,1) both}
+.hero2 h1 .ln:nth-child(2)>span{animation-delay:.14s}
+.hero2 h1 .ln:nth-child(3)>span{animation-delay:.28s}
+@keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
+.hero2 h1 .g{color:var(--gold)}
+.hero2 .sub{max-width:540px;margin-top:22px;font-size:clamp(16px,1.45vw,19px);color:rgba(247,243,234,.88);animation:fadeUp .9s .6s both}
+.hero2 .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .9s .75s both}
+.hero2-stats{display:flex;gap:clamp(22px,5vw,76px);margin-top:clamp(36px,6vh,76px);padding:24px 0 30px;border-top:1px solid var(--line);animation:fadeUp .9s .9s both}
+.hero2-stats .n{font-family:'Antonio',sans-serif;font-size:clamp(32px,4.4vw,62px);color:var(--gold);line-height:1;font-weight:700}
+.hero2-stats .d{font-size:13.5px;color:rgba(247,243,234,.72);margin-top:8px;max-width:200px;line-height:1.5}
+@media(max-width:820px){
+  .hero2{padding-top:68px;min-height:auto}
+  .hero2-photo{width:100%;bottom:auto;height:74vw;max-height:520px}
+  .hero2-photo img{object-position:26% 12%}
+  .hero2-photo::after{background:linear-gradient(180deg,rgba(0,23,46,.45) 0%,rgba(0,23,46,0) 30%,rgba(0,23,46,.2) 58%,#00172e 96%)}
+  .hero2-in{padding-top:min(56vw,400px)}
+  .hero2 h1{line-height:1.34}
+  .hero2-stats{gap:18px;justify-content:space-between}
+  .hero2-stats .d{font-size:12px}
+}
+
+/* two tracks */
+.tracks{background:#00172e;padding:104px 0 116px}
+.tracks h2{text-wrap:balance;font-size:clamp(31px,4.6vw,60px);line-height:1.36;font-weight:900;max-width:14em}
+.tracks .lead{margin-top:16px;max-width:600px;color:rgba(247,243,234,.8);font-size:17px}
+.track-row{display:flex;gap:22px;margin-top:52px;align-items:stretch}
+.track{flex:1 1 0;min-width:0;position:relative;border:1px solid var(--line);border-radius:6px;padding:42px 40px 34px;overflow:hidden;background:linear-gradient(168deg,#073460 0%,#001f3d 62%);transition:flex-grow .55s cubic-bezier(.2,.7,.2,1),opacity .35s,border-color .3s,transform .8s ease}
+.track.crypto{background:linear-gradient(168deg,#3a2a08 0%,#0e2238 46%,#001f3d 100%)}
+.track::after{content:'';position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(201,169,97,.22);box-shadow:0 0 0 46px rgba(201,169,97,.05),0 0 0 100px rgba(201,169,97,.03);pointer-events:none}
+@media(hover:hover) and (min-width:961px){
+  .track-row:hover .track{opacity:.5}
+  .track-row .track:hover{flex-grow:1.4;opacity:1;border-color:var(--gold)}
+}
+.track .name{font-family:'Antonio',sans-serif;font-weight:700;font-size:clamp(52px,6.6vw,100px);line-height:1;color:var(--gold);white-space:nowrap}
+.track h3{font-family:'Playfair Display','Noto Serif Thai',serif;font-size:clamp(21px,2vw,27px);line-height:1.45;margin-top:16px;font-weight:700}
+.track .who{margin-top:8px;color:rgba(247,243,234,.74);font-size:15px;max-width:440px}
+.steps{list-style:none;margin-top:32px;position:relative;counter-reset:s}
+.steps::before{content:'';position:absolute;left:20px;top:22px;bottom:30px;width:1px;background:linear-gradient(var(--gold),rgba(201,169,97,.12));transform-origin:top;transform:scaleY(0);transition:transform 1.6s ease .35s}
+.track.in .steps::before{transform:scaleY(1)}
+.steps li{position:relative;padding:0 0 26px 64px;counter-increment:s;max-width:470px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:41px;height:41px;border-radius:50%;border:1px solid var(--gold);background:#001a33;color:var(--gold);font-family:'Antonio',sans-serif;font-size:18px;display:flex;align-items:center;justify-content:center}
+.steps li.now::before{background:var(--gold);color:var(--navy);box-shadow:0 0 0 6px rgba(201,169,97,.16)}
+.steps b{font-size:18.5px;color:var(--cream);font-weight:600}
+.steps .t{display:block;font-size:14.5px;color:rgba(247,243,234,.72);margin:2px 0 12px;line-height:1.6}
+.soon{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 11px;color:var(--gold-soft);margin-left:8px;vertical-align:2px;font-weight:400;white-space:nowrap}
+@media(max-width:960px){.track-row{flex-direction:column}.track{flex:none;padding:34px 24px 28px}.tracks h2 br{display:none}}
+
+/* e-book */
+.ebook{background:var(--cream);color:var(--ink);padding:112px 0;position:relative;overflow:hidden;background-image:radial-gradient(760px 460px at 14% 40%,rgba(201,169,97,.28) 0%,transparent 62%)}
+.ebook-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(34px,6vw,96px);align-items:center}
+.eb-stage{perspective:1500px;display:flex;justify-content:center;position:relative}
+.eb-book{width:min(310px,68vw);aspect-ratio:2/2.92;position:relative;transform:rotateY(-24deg) rotateX(5deg);transition:transform .3s ease-out;border-radius:3px 11px 11px 3px;background:linear-gradient(152deg,#0b3a69 0%,#001a33 68%);box-shadow:-34px 44px 70px rgba(0,31,61,.42);color:var(--cream);padding:30px 26px 26px;display:flex;flex-direction:column;overflow:hidden}
+.eb-book::before{content:'';position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.14) 60%,rgba(0,0,0,.1))}
+.eb-book::after{content:'';position:absolute;inset:12px 12px 12px 22px;border:1px solid rgba(201,169,97,.4);pointer-events:none}
+.eb-book .br{font-family:'Antonio',sans-serif;letter-spacing:.2em;font-size:10.5px;color:var(--gold);padding-left:10px}
+.eb-book .ai{font-family:'Antonio',sans-serif;font-weight:700;font-size:132px;line-height:.95;color:var(--gold);margin-top:18px;padding-left:8px}
+.eb-book .ti{font-family:'Noto Serif Thai',serif;font-weight:900;font-size:35px;line-height:1.3;padding-left:10px}
+.eb-book svg{position:absolute;left:0;right:0;bottom:74px;width:100%;height:92px}
+.eb-book .ft{margin-top:auto;padding-left:10px;font-size:11.5px;line-height:1.55;color:rgba(247,243,234,.82);position:relative}
+.eb-free{position:absolute;top:-18px;right:max(4%,calc(50% - 190px));width:92px;height:92px;border-radius:50%;background:var(--btc);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:25px;transform:rotate(12deg);box-shadow:0 12px 28px rgba(247,147,26,.4);z-index:3}
+.ebook h2{font-size:clamp(32px,4.6vw,60px);line-height:1.32;font-weight:900;color:var(--navy)}
+.ebook .lead{margin-top:16px;font-size:17.5px;color:#34465e;max-width:520px}
+.eb-list{list-style:none;margin:22px 0 30px;max-width:520px}
+.eb-list li{padding:11px 0 11px 30px;border-top:1px solid #dccfa9;position:relative;font-size:15.5px;color:#22344c}
+.eb-list li:last-child{border-bottom:1px solid #dccfa9}
+.eb-list li::before{content:'';position:absolute;left:2px;top:19px;width:14px;height:7px;border-left:2px solid #a5842f;border-bottom:2px solid #a5842f;transform:rotate(-45deg)}
+.eb-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+.eb-form label{font-size:13px;color:#4d5a6b;display:block}
+.eb-form input{width:100%;margin-top:5px;background:#fff;border:1.5px solid #cdbf98;border-radius:8px;padding:14px 16px;color:var(--ink);font-family:'Noto Sans Thai',sans-serif;font-size:16px}
+.eb-form input:focus{border-color:var(--navy);outline:none}
+.eb-form button{grid-column:1/-1;border-radius:8px;padding:17px 20px;font-size:17px;font-family:inherit}
+.eb-ok{display:none;max-width:520px;background:#fff;border:1.5px solid #2f7d4f;border-radius:8px;padding:18px 20px;color:#1d5a37;font-weight:600}
+.eb-err{display:none;max-width:520px;margin-top:12px;color:#a02a1e;font-size:14.5px}
+.eb-note{margin-top:14px;font-size:12.5px;color:#6a7486;max-width:520px;line-height:1.6}
+@media(max-width:860px){.ebook-grid{grid-template-columns:1fr}.eb-form{grid-template-columns:1fr}.eb-book{transform:rotateY(-14deg) rotateX(4deg)}.ebook{padding:84px 0}}
+.channels .card.nolink{cursor:default}
+@media(prefers-reduced-motion:reduce){
+  .hero2 h1 .ln>span,.hero2 .sub,.hero2 .cta,.hero2-stats,.hero2-photo img{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .steps::before{transition:none;transform:scaleY(1)}
+  .ticker-track{animation:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
@@ -346,57 +448,109 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
       <span class="name">GOODLUCK&nbsp;INVESTNOW</span>
     </a>
     <div class="nav-links" id="navLinks">
+      <a href="#tracks">2 เส้นทาง</a>
       <a href="#about">รู้จัก Luck</a>
       <a href="#projects">คอร์ส</a>
       <a href="#books">หนังสือ</a>
       <a href="/bitcoin-retirement-plan.html">คำนวณแผนเกษียณ</a>
       <a href="#content">บทความ &amp; วิเคราะห์</a>
       <a href="#contact">ติดต่อ</a>
-      <a class="btn btn-gold btn-sm" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">คุยกับ Luck</a>
+      <a class="btn btn-gold btn-sm" href="#ebook">รับ e-book ฟรี</a>
     </div>
     <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="label">INVEST WITH SYSTEM · FREEDOM IS A RIGHT</div>
-      <h1 class="display">การลงทุน<br><span class="g">คือการซื้อ<span class="rot-wrap"><span class="rot" id="rot">อิสรภาพ</span></span></span></h1>
-      <p class="sub">ให้เงินทำงานแทนคุณ แล้วเอาเวลาไปใช้ชีวิตกับคนที่คุณรัก — ผม <strong>สมฤกษ์ (Luck)</strong> นักลงทุนคริปโตตั้งแต่ปี 2016 นักเขียน และผู้ก่อตั้ง GoodLuck InvestNow สร้างนักลงทุนมาแล้วกว่า 18,000 คน</p>
-      <div class="cta">
-        <a class="btn btn-gold" href="#about">รู้จัก Luck →</a>
-        <a class="btn btn-line" href="#projects">ดูคอร์สทั้งหมด</a>
-      </div>
+<header class="hero2" id="top">
+  <div class="hero2-photo" id="heroPhoto"><img src="luck-stage.jpg" alt="สมฤกษ์ (Luck) บรรยายบนเวที"></div>
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="container hero2-in">
+    <h1 class="display">
+      <span class="ln"><span>การลงทุน</span></span>
+      <span class="ln"><span class="g">คือการซื้อ<span class="rot-wrap"><span class="rot" id="rot">เวลา</span></span></span></span>
+      <span class="ln"><span class="g">ให้คนที่คุณรัก</span></span>
+    </h1>
+    <p class="sub">ผม <strong>สมฤกษ์ (Luck)</strong> ลงทุนคริปโตมาตั้งแต่ปี 2016 และสอนนักลงทุนมาแล้วกว่า 18,000 คน ให้เงินทำงานแทนคุณ แล้วเอาเวลาไปใช้กับครอบครัว</p>
+    <div class="cta">
+      <a class="btn btn-gold btn-lg" href="#ebook">รับ e-book ฟรี</a>
+      <a class="btn btn-line btn-lg" href="#tracks">ดู 2 เส้นทางการลงทุน</a>
     </div>
-    <div class="hero-photo">
-      <img src="luck-stage.jpg" alt="สมฤกษ์ (Luck) บนเวที">
-      <div class="cap">Somlerk "Luck" · Founder, GoodLuck InvestNow</div>
+    <div class="hero2-stats" id="stats">
+      <div><div class="n" data-count="18000" data-suffix="+">18,000+</div><div class="d">นักลงทุนที่เรียนกับ Luck</div></div>
+      <div><div class="n">2016</div><div class="d">ปีที่เริ่มลงทุนคริปโต</div></div>
+      <div><div class="n" data-count="10" data-suffix="+">10+</div><div class="d">ปีที่สอนเรื่องการเงิน</div></div>
     </div>
   </div>
-  <span class="spark" style="left:8%;bottom:6%;animation-duration:11s;animation-delay:0s"></span>
-  <span class="spark" style="left:22%;bottom:2%;animation-duration:14s;animation-delay:2s"></span>
-  <span class="spark" style="left:47%;bottom:4%;animation-duration:12s;animation-delay:5s"></span>
-  <span class="spark" style="left:64%;bottom:1%;animation-duration:16s;animation-delay:1s"></span>
-  <span class="spark" style="left:83%;bottom:5%;animation-duration:13s;animation-delay:7s"></span>
-  <span class="spark" style="left:93%;bottom:3%;animation-duration:15s;animation-delay:4s"></span>
-  <a class="scroll" href="#stats">↓</a>
 </header>
 
-<div class="stats" id="stats">
-  <div class="container">
-    <div class="stat"><div class="n" data-count="18000" data-suffix="+">0</div><div class="d">นักลงทุนที่ Luck สร้างมาแล้ว</div></div>
-    <div class="stat"><div class="n">2016</div><div class="d">ลงทุนคริปโตมาตั้งแต่ · 10 ปี+ ในวงการลงทุน</div></div>
-  </div>
-</div>
-
 <div class="ticker" id="ticker" style="display:none"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<section class="tracks" id="tracks">
+  <div class="container">
+    <h2 class="display">เลือกเส้นทางที่ตรงกับคุณ <br>แล้วเดินทีละขั้น</h2>
+    <p class="lead">ทุกอย่างที่ผมสอนแบ่งเป็น 2 เส้นทาง แต่ละเส้นเริ่มจากขั้นที่ง่ายและราคาเบาที่สุดก่อน</p>
+    <div class="track-row">
+      <article class="track ai reveal">
+        <div class="name">AI Invest</div>
+        <h3>ให้ AI ช่วยหาจังหวะทำกำไร</h3>
+        <p class="who">สำหรับคนที่อยากใช้ AI อย่าง ChatGPT หรือ Claude เป็นผู้ช่วยวิเคราะห์และวางแผนเทรด โดยไม่ต้องเขียนโค้ด</p>
+        <ol class="steps">
+          <li class="now"><b>e-book ฟรี AI เพื่อทำกำไร</b><span class="t">จุดเริ่มต้นของเส้นทางนี้ ส่งให้ทางอีเมล</span><a class="btn btn-gold btn-sm" href="#ebook">รับ e-book ฟรี</a></li>
+          <li><b>AI Invest Challenge 3 วัน</b><span class="soon">เร็ว ๆ นี้</span><span class="t">ลงมือทำจริงไปพร้อมกันทีละวัน</span></li>
+          <li><b>คลาส AI Investor</b><span class="soon">เร็ว ๆ นี้</span><span class="t">สร้างระบบลงทุนด้วย AI ของคุณเอง</span></li>
+        </ol>
+      </article>
+      <article class="track crypto reveal">
+        <div class="name">Crypto Trade</div>
+        <h3>สะสมและเทรดคริปโตอย่างมีระบบ</h3>
+        <p class="who">สำหรับคนที่อยากเริ่มจาก Bitcoin แล้วต่อยอดไปสู่การเทรดและบอทเทรด (โปรแกรมที่ซื้อขายแทนเราอัตโนมัติ)</p>
+        <ol class="steps">
+          <li class="now"><b>หนังสือ ความลับบิทคอยน์</b><span class="t">แผนสะสม Bitcoin 8 ปี ด้วยเงินวันละ 150 บาท ราคา 359 บาท</span><a class="btn btn-gold btn-sm" href="/book-order.html">สั่งซื้อหนังสือ</a></li>
+          <li><b>Wealth Magic</b><span class="t">คอร์สออนไลน์ ค้นหาเป้าหมายและวางแผนความมั่งคั่งของตัวเอง ราคา 990 บาท</span><a class="btn btn-line btn-sm" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">สมัครทาง LINE</a></li>
+          <li><b>คอร์สเทรดและบอทเทรด</b><span class="t">5 คอร์ส ตั้งแต่พื้นฐานจนถึง Elliott Wave</span><a class="btn btn-line btn-sm" href="#projects">ดูคอร์สทั้งหมด</a></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ebook" id="ebook">
+  <div class="container ebook-grid">
+    <div class="eb-stage" id="ebStage">
+      <div class="eb-free">ฟรี</div>
+      <div class="eb-book" id="ebBook">
+        <div class="br">GOODLUCK INVESTNOW</div>
+        <div class="ai">AI</div>
+        <div class="ti">เพื่อทำกำไร</div>
+        <svg viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0 84 L46 62 L70 74 L138 30 L166 48 L214 12 L242 40 L262 28 L300 52" fill="none" stroke="#C9A961" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 84 L46 62 L70 74 L138 30 L166 48 L214 12 L242 40 L262 28 L300 52 L300 92 L0 92Z" fill="rgba(201,169,97,.14)"/></svg>
+        <div class="ft">คู่มือ AI ผู้ช่วยเทรด<br>ฉบับไม่ต้องเขียนโค้ด<br>สมฤกษ์ (Luck)</div>
+      </div>
+    </div>
+    <div>
+      <h2 class="display">รับ e-book ฟรี<br>AI เพื่อทำกำไร</h2>
+      <p class="lead">คู่มือใช้ AI เป็นผู้ช่วยเทรด เขียนสำหรับคนที่ไม่เคยเขียนโค้ดมาก่อน กรอกอีเมลไว้ แล้วผมส่งเล่มให้ทางอีเมล</p>
+      <ul class="eb-list">
+        <li>ตั้ง AI ให้เป็นผู้ช่วยเทรดส่วนตัว ทำตามได้ทีละขั้น</li>
+        <li>ตัวอย่างจากบอทที่ผมเปิดใช้ด้วยเงินจริง พร้อมวิธีตั้งค่าตาม</li>
+        <li>ไม่ต้องมีพื้นฐานเขียนโปรแกรม</li>
+      </ul>
+      <form class="eb-form" id="ebForm" method="POST" action="https://df6c89c8.sibforms.com/serve/MUIFAM9_armzXJh9zTzqvQIR8ha24nIcFLZYCQVoMQ7ZbYtyjavdDOHzlGk813ncQbDdpeuWvJ6uy9fahGOZwEe9Ia9UDTJcuAOiu_AZ7TYBniQiUTgZ89HfULOwv_HkdkQ-ao5rppX5HITkBtU3LNTlYhZy3qVIGJavduh9RB7MIOKwEdQVwtmwJowSrhr1fxvrSRQXuPghX3y_SA==">
+        <label>ชื่อ<input type="text" name="FIRSTNAME" autocomplete="given-name"></label>
+        <label>อีเมล<input type="email" name="EMAIL" autocomplete="email" required></label>
+        <button class="btn btn-navy" type="submit" id="ebBtn">รับ e-book ฟรี</button>
+      </form>
+      <div class="eb-ok" id="ebOk" role="status">ลงชื่อสำเร็จ ผมจะส่ง e-book ไปที่อีเมลของคุณ</div>
+      <div class="eb-err" id="ebErr" role="alert">ส่งข้อมูลไม่สำเร็จ ตรวจอีเมลแล้วกดอีกครั้ง หรือทักมาทาง <a href="https://lin.ee/1QIppLv" target="_blank" rel="noopener" style="text-decoration:underline">LINE</a></div>
+      <p class="eb-note">ผมใช้อีเมลนี้เพื่อส่ง e-book และข่าวจาก GoodLuck InvestNow เท่านั้น ยกเลิกรับได้ทุกเมื่อ การลงทุนมีความเสี่ยง e-book นี้เป็นความรู้ทั่วไป และไม่ถือเป็นคำแนะนำการลงทุน</p>
+    </div>
+  </div>
+</section>
 
 <section class="believe reveal">
   <div class="container wrap">
     <div class="sec-label label">WHAT I BELIEVE</div>
     <h2 class="sec-title display">สิ่งที่ผมเชื่อ</h2>
-    <p class="big">ผมเชื่อว่าการลงทุนที่ยั่งยืน <span class="em">เริ่มจากการรู้จักตัวเอง</span> — เมื่อคุณเจอเกมที่เป็นของคุณจริง ๆ ทุกการตัดสินใจจะง่ายขึ้นทันที</p>
+    <p class="big">ผมเชื่อว่าการลงทุนที่ยั่งยืน <span class="em">เริ่มจากการรู้จักตัวเอง</span> เมื่อคุณเจอเกมที่เป็นของคุณจริง ๆ ทุกการตัดสินใจจะง่ายขึ้นทันที</p>
     <p class="big"><span class="em">อิสรภาพทางการเงินเป็นสิทธิ์ของทุกคน</span> เหลือแค่แผนที่ชัดพอให้เดินตาม และวินัยที่ทำได้จริงในชีวิตประจำวัน</p>
     <div class="sig">
       <div class="name">Somlerk "Luck"</div>
@@ -413,34 +567,40 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
     <div class="car">
       <button class="car-btn prev" id="carPrev" aria-label="ก่อนหน้า">←</button>
       <div class="car-track" id="carTrack">
+      <a class="card" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">
+        <div class="ic">✨</div>
+        <h3>Wealth Magic</h3>
+        <p>คอร์สออนไลน์ ค้นหาเป้าหมายของตัวเอง แล้ววางแผนความมั่งคั่งให้เหมาะกับคุณ ราคา 990 บาท</p>
+        <div class="go">สมัครทาง LINE →</div>
+      </a>
       <a class="card" href="https://investnow.teachable.com/p/beginner-trading-course" target="_blank" rel="noopener">
         <div class="ic">🌱</div>
         <h3>Beginner Trading Course</h3>
-        <p>ปูพื้นฐานการเทรดตั้งแต่ศูนย์ — เข้าใจตลาด เครื่องมือ และวินัยที่นักเทรดมือใหม่ต้องมีก่อนใช้เงินจริง</p>
+        <p>ปูพื้นฐานการเทรดตั้งแต่ศูนย์ เข้าใจตลาด เครื่องมือ และวินัยที่นักเทรดมือใหม่ต้องมีก่อนใช้เงินจริง</p>
         <div class="go">ดูคอร์ส →</div>
       </a>
       <a class="card" href="https://investnow.teachable.com/p/crypto-bullhunt" target="_blank" rel="noopener">
         <div class="ic">🎯</div>
         <h3>Crypto BullHunt</h3>
-        <p>ล่าโอกาสในตลาดกระทิง — วิธีสแกนหาเหรียญที่มีศักยภาพ จับจังหวะเข้าออก และล็อกกำไรอย่างเป็นระบบ</p>
+        <p>ล่าโอกาสในตลาดกระทิง วิธีสแกนหาเหรียญที่มีศักยภาพ จับจังหวะเข้าออก และล็อกกำไรอย่างเป็นระบบ</p>
         <div class="go">ดูคอร์ส →</div>
       </a>
       <a class="card" href="https://investnow.teachable.com/p/elliot-wave-master" target="_blank" rel="noopener">
         <div class="ic">🌊</div>
         <h3>Elliott Wave Master</h3>
-        <p>อ่านโครงสร้างราคาด้วยทฤษฎี Elliott Wave — มองเห็นภาพใหญ่ของตลาด และรู้ว่าตัวเองยืนอยู่ตรงไหนของคลื่น</p>
+        <p>อ่านโครงสร้างราคาด้วยทฤษฎี Elliott Wave มองเห็นภาพใหญ่ของตลาด และรู้ว่าตัวเองยืนอยู่ตรงไหนของคลื่น</p>
         <div class="go">ดูคอร์ส →</div>
       </a>
       <a class="card" href="https://investnow.teachable.com/p/crypto-profit-bot" target="_blank" rel="noopener">
         <div class="ic">⟳</div>
         <h3>Crypto Profit Bot</h3>
-        <p>ให้บอทเทรดทำงานแทนคุณ 24 ชั่วโมง — เรียนรู้การตั้งค่า ควบคุมความเสี่ยง และปล่อยให้ระบบทำงาน</p>
+        <p>ให้บอทเทรดทำงานแทนคุณ 24 ชั่วโมง เรียนรู้การตั้งค่า ควบคุมความเสี่ยง และปล่อยให้ระบบทำงาน</p>
         <div class="go">ดูคอร์ส →</div>
       </a>
       <a class="card" href="https://investnow.teachable.com/l/pdp/golden-bitcoin-strategy" target="_blank" rel="noopener">
         <div class="ic">₿</div>
         <h3>Golden Bitcoin Strategy</h3>
-        <p>กลยุทธ์ลงทุน Bitcoin ระยะยาวอย่างมีหลักการ — อ่าน cycle เข้าใจจังหวะ ตัดสินใจอย่างมีหลักการ</p>
+        <p>กลยุทธ์ลงทุน Bitcoin ระยะยาวอย่างมีหลักการ อ่าน cycle เข้าใจจังหวะ ตัดสินใจอย่างมีหลักการ</p>
         <div class="go">ดูคอร์ส →</div>
       </a>
     </div>
@@ -546,12 +706,6 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
         <p>คลาสนี้ทำให้<b>พัฒนาการเทรดของตัวเองดีขึ้นอย่างเห็นได้ชัด</b>เลยค่ะ ถึงแม้ตอนเรียนจะงง ๆ ก่งก๊ง แต่มีโค้ชคอยประคับประคองกันตลอด ผ่านมา 2 เดือน <b>ได้เห็นความเปลี่ยนแปลงของตัวเองเยอะมาก</b> โค้ชคอยสนับสนุนให้เราหาท่าที่ถนัดเจอ เป็น<b>คลาสสำหรับคนเริ่มต้นได้ดีมาก ๆ</b> ค่ะ แถมมีกำลังใจ+พลังบวกให้ตลอดเวลา ขอขอบคุณโค้ชลัค โค้ชแอร์ และเพื่อน ๆ ในคลาสทุกคนนะคะ</p>
       </div>
       <div class="card">
-        <img src="alumni-kanoknut.jpg" alt="Kanoknut Gappy Keawjun" loading="lazy">
-        <h3>Kanoknut Gappy Keawjun</h3>
-        <div class="role">ศิษย์เก่า InvestNow</div>
-        <p><b>กำไร อิ่ม ๆ ทุกไม้</b></p>
-      </div>
-      <div class="card">
         <div class="avatar">จ</div>
         <h3>จี๊ดจ๊าด เฮงเฮง</h3>
         <div class="role">ศิษย์เก่า Crypto Profit Bot</div>
@@ -605,9 +759,9 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
       </div>
       <div>
         <h2 class="sec-title display">10 ปีในสนามจริง<br><span style="color:var(--gold)">สร้างนักลงทุนมาแล้ว 18,000 คน</span></h2>
-        <p>สมฤกษ์ (Luck) — ผู้เชี่ยวชาญที่สร้างผลสำเร็จจากการลงทุน ด้วยประสบการณ์ในตลาดคริปโตเคอร์เรนซีตั้งแต่ปี 2016 และกว่า 10 ปีในวงการลงทุน ผมพัฒนาวิธีการสอนที่เป็นระบบและเข้าใจง่าย เพื่อให้นักลงทุนทุกระดับเข้าถึงความรู้ ผ่านการถ่ายทอดประสบการณ์จริงและเทคนิคการวิเคราะห์ที่แม่นยำ</p>
-        <p>ลูกศิษย์ของผมหลายคนพิสูจน์แล้วว่าสามารถพลิกจากการขาดทุนมาเป็นกำไร และได้เรียนรู้การลงทุนอย่างมั่นใจ — จนถึงวันนี้ ผมสร้างนักลงทุนมาแล้วกว่า 18,000 คน</p>
-        <p>ผมพัฒนาคอร์สที่ครอบคลุมตั้งแต่พื้นฐานจนถึงการประยุกต์ใช้ขั้นสูง เพื่อให้ผู้เรียนวิเคราะห์และคาดการณ์ตลาดได้อย่างแม่นยำ พร้อมพัฒนากลยุทธ์การลงทุนที่เหมาะสมกับตนเอง หากคุณกำลังมองหาโอกาสยกระดับความสามารถด้านการลงทุน ผมพร้อมช่วยเปลี่ยนความซับซ้อนของกราฟ ให้กลายเป็นเครื่องมือสร้างความมั่นใจในการลงทุนของคุณ</p>
+        <p>สมฤกษ์ (Luck) ผู้เชี่ยวชาญที่สร้างผลสำเร็จจากการลงทุน ด้วยประสบการณ์ในตลาดคริปโตเคอร์เรนซีตั้งแต่ปี 2016 และกว่า 10 ปีในวงการลงทุน ผมพัฒนาวิธีการสอนที่เป็นระบบและเข้าใจง่าย เพื่อให้นักลงทุนทุกระดับเข้าถึงความรู้ ผ่านการถ่ายทอดประสบการณ์จริงและเทคนิคการวิเคราะห์ที่ผมใช้จริง</p>
+        <p>ลูกศิษย์ของผมหลายคนพิสูจน์แล้วว่าสามารถพลิกจากการขาดทุนมาเป็นกำไร และได้เรียนรู้การลงทุนอย่างมั่นใจ จนถึงวันนี้ ผมสร้างนักลงทุนมาแล้วกว่า 18,000 คน</p>
+        <p>ผมพัฒนาคอร์สที่ครอบคลุมตั้งแต่พื้นฐานจนถึงการประยุกต์ใช้ขั้นสูง เพื่อให้ผู้เรียนวิเคราะห์ตลาดได้อย่างเป็นระบบ พร้อมพัฒนากลยุทธ์การลงทุนที่เหมาะสมกับตนเอง หากคุณกำลังมองหาโอกาสยกระดับความสามารถด้านการลงทุน ผมพร้อมช่วยเปลี่ยนความซับซ้อนของกราฟ ให้กลายเป็นเครื่องมือสร้างความมั่นใจในการลงทุนของคุณ</p>
         <div class="badges">
           <span class="badge">🏆 Certified NLP Trainer</span>
           <span class="badge">🌊 Flow Consultant</span>
@@ -658,20 +812,20 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
       <a class="card" href="/analysis.html">
         <div class="ic">📈</div>
         <h3>วิเคราะห์ตลาดวันนี้</h3>
-        <p>ภาพรวมตลาดคริปโตสด: ราคา, Fear &amp; Greed, Top 10 — อัปเดตเรียลไทม์ทุก 60 วินาที</p>
+        <p>ภาพรวมตลาดคริปโตสด: ราคา, Fear &amp; Greed, Top 10 อัปเดตเรียลไทม์ทุก 60 วินาที</p>
         <div class="go">อ่านต่อ →</div>
       </a>
       <a class="card" href="/btc-analysis.html">
         <div class="ic">₿</div>
         <h3>BTC Analysis</h3>
-        <p>เจาะลึก Bitcoin — โครงสร้างราคา จังหวะ cycle และสัญญาณสำคัญที่นักลงทุนระยะยาวต้องรู้</p>
+        <p>เจาะลึก Bitcoin โครงสร้างราคา จังหวะ cycle และสัญญาณสำคัญที่นักลงทุนระยะยาวต้องรู้</p>
         <div class="go">อ่านต่อ →</div>
       </a>
-      <a class="card" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">
-        <div class="ic">✉️</div>
-        <h3>รับมุมมองจาก Luck</h3>
-        <p>อยากได้มุมมองตลาดและเรื่องการวางแผนลงทุนส่งตรงถึงคุณ ทักมาคุยกันได้ทาง LINE Official</p>
-        <div class="go">ติดตาม →</div>
+      <a class="card" href="#ebook">
+        <div class="ic">📘</div>
+        <h3>e-book ฟรี AI เพื่อทำกำไร</h3>
+        <p>คู่มือใช้ AI เป็นผู้ช่วยเทรด ฉบับไม่ต้องเขียนโค้ด ส่งให้ทางอีเมล</p>
+        <div class="go">รับ e-book →</div>
       </a>
     </div>
   </div>
@@ -684,7 +838,7 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
     <div class="impact-grid">
       <div class="imp"><div class="n" data-count="18000" data-suffix="+">0</div><div class="d">นักลงทุนที่ผ่านการเรียนรู้กับ Luck</div></div>
       <div class="imp"><div class="n" data-count="10" data-suffix="+">0</div><div class="d">ปีในวงการลงทุน · คริปโตตั้งแต่ 2016</div></div>
-      <div class="imp"><div class="n" data-count="5">0</div><div class="d">คอร์สตั้งแต่พื้นฐานถึงขั้นสูง</div></div>
+      <div class="imp"><div class="n" data-count="6">0</div><div class="d">คอร์สตั้งแต่พื้นฐานถึงขั้นสูง</div></div>
       <div class="imp"><div class="n" data-count="4">0</div><div class="d">หนังสือ &amp; อีบุ๊กที่เขียนเอง</div></div>
       <div class="imp"><div class="n" data-count="6">0</div><div class="d">Certification ระดับสากล</div></div>
       <div class="imp"><div class="n" data-count="24" data-suffix="/7">0</div><div class="d">ระบบและบอทที่ทำงานแทนคุณ</div></div>
@@ -712,13 +866,12 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
         <div class="handle">GoodLuck InvestNow</div>
         <p>ข้อมูลและบทความรายสัปดาห์</p>
       </a>
-      <a class="card" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">
-        <span class="ext">↗</span>
+      <div class="card nolink">
         <div class="ic">👥</div>
-        <h3>Private Community</h3>
-        <div class="handle">GoodLuck InvestNow</div>
-        <p>กลุ่มเฉพาะสำหรับการแลกเปลี่ยน</p>
-      </a>
+        <h3>InvestNow Club</h3>
+        <div class="handle">เปิดเร็ว ๆ นี้</div>
+        <p>คลับบน Discord สำหรับสมาชิกและผู้เรียน</p>
+      </div>
       <a class="card" href="https://lin.ee/1QIppLv" target="_blank" rel="noopener">
         <span class="ext">↗</span>
         <div class="ic">💬</div>
@@ -726,24 +879,6 @@ footer{background-image:radial-gradient(rgba(201,169,97,.04) 1px,transparent 1px
         <div class="handle">@goodluckinvestnow</div>
         <p>ติดต่อทีมงานและรับข่าวสาร</p>
       </a>
-    </div>
-  </div>
-</section>
-
-<section class="newsletter reveal" id="newsletter">
-  <div class="container">
-    <div class="nl-box">
-      <div class="mail-ic">✉️</div>
-      <div class="sec-label label" style="display:block;margin:0 auto 14px;padding-bottom:0">WEEKLY INVESTMENT BRIEF</div>
-      <h2 class="display">บทวิเคราะห์รายสัปดาห์<br>ส่งตรงถึง<span class="g">อีเมลของท่าน</span></h2>
-      <p class="d">สรุปประเด็นการลงทุน บทวิเคราะห์ตลาด และมุมมองจากทีม InvestNow เผยแพร่ทุกสัปดาห์ โดยไม่มีค่าใช้จ่าย</p>
-      <form class="nl-form" id="nlForm" method="POST" action="https://df6c89c8.sibforms.com/serve/MUIFAM9_armzXJh9zTzqvQIR8ha24nIcFLZYCQVoMQ7ZbYtyjavdDOHzlGk813ncQbDdpeuWvJ6uy9fahGOZwEe9Ia9UDTJcuAOiu_AZ7TYBniQiUTgZ89HfULOwv_HkdkQ-ao5rppX5HITkBtU3LNTlYhZy3qVIGJavduh9RB7MIOKwEdQVwtmwJowSrhr1fxvrSRQXuPghX3y_SA==">
-        <input type="text" name="FIRSTNAME" placeholder="ชื่อของคุณ">
-        <input type="email" name="EMAIL" placeholder="อีเมลของท่าน" required>
-        <button class="btn btn-gold" type="submit" id="nlBtn">ลงทะเบียน</button>
-      </form>
-      <div id="nlOk" style="display:none;margin-top:16px;color:#4ade80;font-weight:600">🍀 ลงทะเบียนสำเร็จ! พบกันใน Weekly Brief ฉบับหน้า</div>
-      <div class="nl-note">ข้อมูลของท่านจะถูกเก็บเป็นความลับตามนโยบาย PDPA · ยกเลิกการรับได้ตลอดเวลา</div>
     </div>
   </div>
 </section>
@@ -807,7 +942,7 @@ addEventListener('scroll',()=>{
   document.querySelector('nav').classList.toggle('scrolled',h.scrollTop>40);
 },{passive:true});
 // rotating word
-const words=['อิสรภาพ','เวลา','ทางเลือก','อนาคต'];let wi=0;
+const words=['เวลา','อิสรภาพ','ทางเลือก','อนาคต'];let wi=0;
 const rot=document.getElementById('rot');
 const lockRotWidth=()=>{
   const wrap=rot.parentElement,m=rot.cloneNode();m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';
@@ -868,16 +1003,129 @@ document.querySelectorAll('.car').forEach(car=>{
   }
 });
 
-// newsletter -> Brevo
-const nlF=document.getElementById('nlForm');
-if(nlF){nlF.addEventListener('submit',async e=>{
-  e.preventDefault();const b=document.getElementById('nlBtn');b.disabled=true;b.textContent='กำลังส่ง...';
-  try{const r=await fetch(nlF.action+'?isAjax=1',{method:'POST',body:new FormData(nlF)});
-    if(r.ok){nlF.style.display='none';document.getElementById('nlOk').style.display='block';}
-    else{nlF.removeEventListener&&nlF.submit();}
-  }catch(_){nlF.submit();}
-  b.disabled=false;b.textContent='ลงทะเบียน';
-});}
+
+// hero wave: an Elliott-style line that keeps drawing itself
+(function(){
+  const cv=document.getElementById('wave');if(!cv)return;
+  const hero=cv.parentElement,ctx=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,dpr=1;
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr};
+  size();addEventListener('resize',size);
+  // one cycle = 5 waves up, then A-B-C down. [dx, dy, label]
+  const CYC=[[1,1,'1'],[.7,-.58,'2'],[1.5,1.95,'3'],[.9,-.72,'4'],[1.1,1.15,'5'],[.8,-.95,'A'],[.6,.5,'B'],[.9,-.85,'C']];
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const pts=[{x:0,y:0}],piv=[];let px=0,py=0,ci=0;
+  const grow=()=>{
+    const [dx,dy,lb]=CYC[ci%CYC.length];ci++;
+    const n=7,x0=px,y0=py;
+    for(let i=1;i<=n;i++){
+      const t=i/n,j=i<n?(rnd()-.5)*.22*Math.abs(dy):0;
+      pts.push({x:x0+dx*t,y:y0+dy*t+j});
+    }
+    px=x0+dx;py=y0+dy;piv.push({x:px,y:py,l:lb,up:dy>0});
+  };
+  while(px<14)grow();
+  const yAt=x=>{ // interpolate the line at x
+    let lo=0,hi=pts.length-1;
+    while(hi-lo>1){const m=(lo+hi)>>1;if(pts[m].x<=x)lo=m;else hi=m}
+    const a=pts[lo],b=pts[hi],t=(x-a.x)/((b.x-a.x)||1);return a.y+(b.y-a.y)*t;
+  };
+  let head=0,camY=0,last=0,run=true;
+  const draw=now=>{
+    if(!run&&!still)return;
+    const dt=Math.min((now-last)/1000||0,.05);last=now;
+    const intro=head<5.2;
+    head+=dt*(intro?1.9:.34);
+    if(still)head=7.5;
+    while(px<head+6)grow();
+    const mobile=W<820,ux=W/(mobile?5.2:9.5),uy=H/(mobile?13:9);
+    const hx=mobile?.84:.8;                    // where the head sits across the hero
+    const camX=Math.max(0,head-(W*hx)/ux);
+    const hy=yAt(head);
+    camY+=((hy)-camY)*(still?1:Math.min(1,dt*1.6));
+    const baseY=H*(mobile?.36:.5);
+    const X=x=>(x-camX)*ux,Y=y=>baseY-(y-camY)*uy;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    // faint time grid moving with the line
+    ctx.strokeStyle='rgba(201,169,97,.07)';ctx.lineWidth=1;
+    for(let g=Math.floor(camX);g<camX+W/ux+1;g++){const gx=X(g);ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke()}
+    // the line
+    const path=new Path2D();let started=false,lastX=0,lastY=0;
+    for(const p of pts){
+      if(p.x<camX-1)continue;if(p.x>head)break;
+      const sx=X(p.x),sy=Y(p.y);
+      if(!started){path.moveTo(sx,sy);started=true}else path.lineTo(sx,sy);
+      lastX=sx;lastY=sy;
+    }
+    const ex=X(head),ey=Y(hy);
+    if(started)path.lineTo(ex,ey);else path.moveTo(ex,ey);
+    const fade=ctx.createLinearGradient(0,0,W,0);
+    fade.addColorStop(0,'rgba(201,169,97,.10)');fade.addColorStop(.45,'rgba(201,169,97,.45)');fade.addColorStop(1,'rgba(226,207,160,1)');
+    const area=new Path2D(path);area.lineTo(ex,H);area.lineTo(Math.max(0,X(Math.max(camX-1,0))),H);area.closePath();
+    const fill=ctx.createLinearGradient(0,ey,0,H);
+    fill.addColorStop(0,'rgba(201,169,97,.16)');fill.addColorStop(.7,'rgba(201,169,97,0)');
+    ctx.fillStyle=fill;ctx.fill(area);
+    ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.strokeStyle='rgba(201,169,97,.14)';ctx.lineWidth=9;ctx.stroke(path);
+    ctx.strokeStyle=fade;ctx.lineWidth=2.4;ctx.stroke(path);
+    // wave labels at each turn
+    ctx.font='600 13px Antonio, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(const p of piv){
+      if(p.x>head||p.x<camX-.5)continue;
+      const sx=X(p.x),sy=Y(p.y),a=Math.min(1,(head-p.x)*2.5)*Math.min(1,Math.max(.12,sx/(W*.5)));
+      const ly=sy+(p.up?-22:22);
+      ctx.globalAlpha=a;
+      ctx.fillStyle='#00172e';ctx.strokeStyle='rgba(201,169,97,.9)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.arc(sx,ly,11,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#e2cfa0';ctx.fillText(p.l,sx,ly+1);
+      ctx.globalAlpha=1;
+    }
+    // glowing head
+    const pulse=still?0:(Math.sin(now/420)+1)/2;
+    const gl=ctx.createRadialGradient(ex,ey,0,ex,ey,46+pulse*16);
+    gl.addColorStop(0,'rgba(247,147,26,.55)');gl.addColorStop(1,'rgba(247,147,26,0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(ex,ey,62,0,7);ctx.fill();
+    ctx.fillStyle='#fff3d6';ctx.beginPath();ctx.arc(ex,ey,4.5,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(247,147,26,.5)';ctx.lineWidth=1;ctx.setLineDash([3,6]);
+    ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(W,ey);ctx.stroke();ctx.setLineDash([]);
+    // drop old points so the arrays stay small
+    while(pts.length>400&&pts[1].x<camX-2)pts.shift();
+    while(piv.length&&piv[0].x<camX-2)piv.shift();
+    if(!still)requestAnimationFrame(draw);
+  };
+  if(still){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>draw(0));addEventListener('resize',()=>draw(0));return}
+  new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!run){run=true;last=performance.now();requestAnimationFrame(draw)}else if(!on)run=false}).observe(hero);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=performance.now()}});
+  requestAnimationFrame(draw);
+  // photo drifts a little with the pointer and with scroll
+  const ph=document.getElementById('heroPhoto');let mx=0,sc=0;
+  const place=()=>{ph.firstElementChild.style.translate=`${mx}px ${sc}px`};
+  hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=(e.clientX/W-.5)*-18;place()}});
+  addEventListener('scroll',()=>{const y=scrollY;if(y<H){sc=y*.14;place()}},{passive:true});
+})();
+
+// e-book cover tilts toward the pointer
+(function(){
+  const st=document.getElementById('ebStage'),bk=document.getElementById('ebBook');if(!st||!bk)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  st.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bk.style.transform=`rotateY(${-24+x*30}deg) rotateX(${5-y*14}deg)`});
+  st.addEventListener('pointerleave',()=>{bk.style.transform=''});
+})();
+
+// e-book signup -> Brevo
+(function(){
+  const f=document.getElementById('ebForm');if(!f)return;
+  const b=document.getElementById('ebBtn'),ok=document.getElementById('ebOk'),er=document.getElementById('ebErr');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();er.style.display='none';b.disabled=true;b.textContent='กำลังส่ง...';
+    try{
+      const r=await fetch(f.action+'?isAjax=1',{method:'POST',body:new FormData(f)});
+      if(r.ok){f.style.display='none';ok.style.display='block'}else{er.style.display='block'}
+    }catch(_){f.submit();return}
+    b.disabled=false;b.textContent='รับ e-book ฟรี';
+  });
+})();
 </script>
 </body>
 </html>
